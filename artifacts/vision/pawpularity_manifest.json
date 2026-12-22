@@ -1,0 +1,46 @@
+{
+  "source": "Kaggle notebook photo-model section",
+  "note": "Public artefacts contain the exported photo model, aggregate metrics and synthetic reference inputs. Competition photos are not included.",
+  "files": [
+    {
+      "name": "pawpularity.onnx",
+      "bytes": 3403658,
+      "sha256": "d9dd3e86edfbb1c64ced127e707d4b5b0c02808b31b29489229afec3a4799771"
+    },
+    {
+      "name": "pawpularity.json",
+      "bytes": 1034,
+      "sha256": "66ec3eb2efc1d60a9fc2cd783361603d57d2d5c6ceb21ea61b7f7ef6edbbc275"
+    },
+    {
+      "name": "pawpularity_metrics.json",
+      "bytes": 4502,
+      "sha256": "76ae5752194068cf9d7642ec101848a8ff22677f4063dda596612e8cc9ed7932"
+    },
+    {
+      "name": "pawpularity_reference.json",
+      "bytes": 3694,
+      "sha256": "52ddd34203f8cfa29136782a2cb29ced726e3cf4d365f10cb2e1c2d8010610c0"
+    },
+    {
+      "name": "reference/synthetic_01.png",
+      "bytes": 822,
+      "sha256": "1360208640f4489b17fbc1dab83939d3647d60ea88a70e530ee5f5b732a3d8ab"
+    },
+    {
+      "name": "reference/synthetic_02.png",
+      "bytes": 825,
+      "sha256": "5a014358c251e5d9ced308b30299a0a9a3c6918dbcb956e13eaee8552962d13f"
+    },
+    {
+      "name": "reference/synthetic_03.png",
+      "bytes": 820,
+      "sha256": "127cac91da04bdeacc73bfd6c26a5de8c36ed70bd4db48eeb46f58ed34fd9113"
+    },
+    {
+      "name": "reference/synthetic_04.png",
+      "bytes": 823,
+      "sha256": "fef108e59e4e3079fda4345d3bc64c31c0816a2832bf0173398b18a1108b505b"
+    }
+  ]
+}

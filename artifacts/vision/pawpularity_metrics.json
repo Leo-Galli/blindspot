@@ -1,0 +1,169 @@
+{
+  "seed": 42,
+  "backbone": "mobilenetv3_small_100",
+  "epochs": 8,
+  "validation_fraction": 0.2,
+  "train_photos": 7929,
+  "validation_photos": 1983,
+  "validation": {
+    "rmse": 21.251970291137695,
+    "mae": 15.326647758483887,
+    "flags": {
+      "threshold": 0.5,
+      "mean_accuracy": 0.9231803664481425,
+      "mean_f1": 0.5803880592470215,
+      "per_flag": [
+        {
+          "flag": "Subject Focus",
+          "accuracy": 0.9626828038325769,
+          "f1": 0.22916666666666666
+        },
+        {
+          "flag": "Eyes",
+          "accuracy": 0.7962682803832577,
+          "f1": 0.8683181225554107
+        },
+        {
+          "flag": "Face",
+          "accuracy": 0.8925869894099848,
+          "f1": 0.9411114183024606
+        },
+        {
+          "flag": "Near",
+          "accuracy": 0.9041855774079677,
+          "f1": 0.9444119368051492
+        },
+        {
+          "flag": "Action",
+          "accuracy": 0.989409984871407,
+          "f1": 0.0
+        },
+        {
+          "flag": "Accessory",
+          "accuracy": 0.9425113464447806,
+          "f1": 0.3595505617977528
+        },
+        {
+          "flag": "Group",
+          "accuracy": 0.8976298537569339,
+          "f1": 0.5268065268065268
+        },
+        {
+          "flag": "Collage",
+          "accuracy": 0.9808371154815936,
+          "f1": 0.8061224489795918
+        },
+        {
+          "flag": "Human",
+          "accuracy": 0.9152798789712556,
+          "f1": 0.6485355648535565
+        },
+        {
+          "flag": "Occlusion",
+          "accuracy": 0.8835098335854765,
+          "f1": 0.6169154228855721
+        },
+        {
+          "flag": "Info",
+          "accuracy": 0.9702471003530005,
+          "f1": 0.7255813953488373
+        },
+        {
+          "flag": "Blur",
+          "accuracy": 0.9430156328794755,
+          "f1": 0.2981366459627329
+        }
+      ]
+    }
+  },
+  "baseline_train_mean_and_majority_flags": {
+    "rmse": 21.0246524810791,
+    "mae": 15.714605331420898,
+    "flags": {
+      "threshold": 0.5,
+      "mean_accuracy": 0.9009917633215666,
+      "mean_f1": 0.22922102176007741,
+      "per_flag": [
+        {
+          "flag": "Subject Focus",
+          "accuracy": 0.9778113968734241,
+          "f1": 0.0
+        },
+        {
+          "flag": "Eyes",
+          "accuracy": 0.7826525466464952,
+          "f1": 0.8780763790664781
+        },
+        {
+          "flag": "Face",
+          "accuracy": 0.9122541603630863,
+          "f1": 0.9541139240506329
+        },
+        {
+          "flag": "Near",
+          "accuracy": 0.8492183560262229,
+          "f1": 0.9184619580038178
+        },
+        {
+          "flag": "Action",
+          "accuracy": 0.989409984871407,
+          "f1": 0.0
+        },
+        {
+          "flag": "Accessory",
+          "accuracy": 0.9309127584467978,
+          "f1": 0.0
+        },
+        {
+          "flag": "Group",
+          "accuracy": 0.8653555219364599,
+          "f1": 0.0
+        },
+        {
+          "flag": "Collage",
+          "accuracy": 0.9490670700958144,
+          "f1": 0.0
+        },
+        {
+          "flag": "Human",
+          "accuracy": 0.8446797781139688,
+          "f1": 0.0
+        },
+        {
+          "flag": "Occlusion",
+          "accuracy": 0.8330811901159859,
+          "f1": 0.0
+        },
+        {
+          "flag": "Info",
+          "accuracy": 0.9364599092284418,
+          "f1": 0.0
+        },
+        {
+          "flag": "Blur",
+          "accuracy": 0.9409984871406959,
+          "f1": 0.0
+        }
+      ]
+    }
+  },
+  "shipped_weights": "refit on the full Pawpularity training table after validation metrics were recorded",
+  "onnx_bytes": 3403658,
+  "onnx_mib": 3.245981216430664,
+  "quantized": true,
+  "precision": "float16",
+  "candidate_bytes": {
+    "float32": 6453066,
+    "float16": 3403658
+  },
+  "quantization_note": "Float16 conversion was applied because the float32 ONNX file was outside the declared size window, and the declared parity checks passed.",
+  "fp32_parity": {
+    "max_paw_delta": 3.4332275390625e-05,
+    "max_flag_delta": 1.5795230865478516e-06,
+    "paw_atol": 0.05,
+    "flag_atol": 0.001
+  },
+  "kaggle_onnxruntime_cpu_latency_ms_mean": 2.769555749978281,
+  "latency_note": "This latency was measured with ONNX Runtime on the Kaggle notebook CPU. The demo latency is the browser measurement, which is recorded later.",
+  "observational_note": "Pawpularity and the composition flags describe a photo. They are not a causal estimate of adoption speed."
+}
