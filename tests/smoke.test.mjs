@@ -13,3 +13,20 @@ test("static export and license files are in place", () => {
   assert.match(docsLicense, /CC BY 4.0/)
   assert.match(home, /Blindspot/)
 })
+
+test("static shell routes and self-hosted fonts are present", () => {
+  const routes = [
+    "app/page.tsx",
+    "app/arena/page.tsx",
+    "app/flyer/page.tsx",
+    "app/credits/page.tsx",
+    "app/privacy/page.tsx",
+  ]
+  for (const route of routes) {
+    assert.equal(readFileSync(route, "utf8").length > 0, true)
+  }
+  assert.match(readFileSync("app/credits/page.tsx", "utf8"), /CC BY-SA 4.0/)
+  assert.match(readFileSync("app/layout.tsx", "utf8"), /next\/font\/local/)
+  assert.match(readFileSync("package.json", "utf8"), /flatten-export-segments/)
+  assert.match(readFileSync("next.config.ts", "utf8"), /trailingSlash:\s*true/)
+})
