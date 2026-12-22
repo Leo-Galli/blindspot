@@ -1,0 +1,27 @@
+{
+  "seed": 42,
+  "n_splits": 5,
+  "group_column": "RescuerID",
+  "target_rule": "If sentiment is present: 0.45 * min(desc_words / 80, 1) + 0.35 * min(sentiment_magnitude / 8, 1) + 0.20 * ((sentiment_score + 1) / 2). If sentiment is missing: min(desc_words / 80, 1). This target is a proxy from length and recorded sentiment, not a new human rating.",
+  "min_df": 5,
+  "max_features": 1500,
+  "ridge_alpha": 1.0,
+  "ridge_solver": "lsqr",
+  "vocabulary_size": 1500,
+  "json_bytes": 72207,
+  "json_limit": 150000,
+  "baseline": {
+    "rmse": 0.22061936929003187,
+    "mae": 0.1887171810176013
+  },
+  "ridge": {
+    "rmse": 0.052321566358617594,
+    "mae": 0.03792724983450067
+  },
+  "ridge_beats_baseline_rmse": true,
+  "ridge_beats_baseline_mae": true,
+  "blank_descriptions": 13,
+  "sentiment_missing": 551,
+  "export_reconstruction_max_delta": 2.7755575615628914e-17,
+  "note": "The Bio Rescue score is a proxy trained on historical descriptions, length and recorded sentiment. It is not a new human rating and it is not evidence that rewriting a description causes a faster adoption."
+}

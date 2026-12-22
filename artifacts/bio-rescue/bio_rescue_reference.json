@@ -1,0 +1,26 @@
+{
+  "synthetic": true,
+  "note": "These reference texts are synthetic sentences written for score parity. They are not competition descriptions.",
+  "predictions": [
+    {
+      "text": "Friendly adult cat looking for a quiet indoor home.",
+      "sklearn_score": 0.24710717921825287,
+      "exported_score": 0.2471071792182529
+    },
+    {
+      "text": "Young dog, playful, walks well on a lead, ready for adoption.",
+      "sklearn_score": 0.2339338953841269,
+      "exported_score": 0.23393389538412687
+    },
+    {
+      "text": "Calm senior rabbit? No. This sentence is a cat bio used only as a synthetic check.",
+      "sklearn_score": 0.21708807991084564,
+      "exported_score": 0.21708807991084564
+    },
+    {
+      "text": "Short bio.",
+      "sklearn_score": 0.06564300533248582,
+      "exported_score": 0.06564300533248582
+    }
+  ]
+}

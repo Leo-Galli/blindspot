@@ -1,0 +1,539 @@
+{
+  "synthetic": true,
+  "note": "Fact-checker cases use synthetic records and synthetic sentences. They are not competition listings.",
+  "fields": [
+    "Vaccinated",
+    "Dewormed",
+    "Sterilized",
+    "Age",
+    "Gender",
+    "Health",
+    "Fee"
+  ],
+  "cases": [
+    {
+      "id": "vaccinated-coherent",
+      "field": "Vaccinated",
+      "kind": "coherent",
+      "text": "This cat is vaccinated and ready for a home.",
+      "fields": {
+        "Vaccinated": 1,
+        "Dewormed": 1,
+        "Sterilized": 1,
+        "Age": 24,
+        "Gender": 2,
+        "Health": 1,
+        "Fee": 0,
+        "Quantity": 1
+      },
+      "expect_ok": true,
+      "expect_sentence": null,
+      "result_ok": true,
+      "conflicts": []
+    },
+    {
+      "id": "vaccinated-invented",
+      "field": "Vaccinated",
+      "kind": "invented",
+      "text": "This cat is fully vaccinated.",
+      "fields": {
+        "Vaccinated": 2,
+        "Dewormed": 1,
+        "Sterilized": 1,
+        "Age": 24,
+        "Gender": 2,
+        "Health": 1,
+        "Fee": 0,
+        "Quantity": 1
+      },
+      "expect_ok": false,
+      "expect_sentence": "This cat is fully vaccinated.",
+      "result_ok": false,
+      "conflicts": [
+        {
+          "field": "Vaccinated",
+          "sentence": "This cat is fully vaccinated.",
+          "kind": "invented"
+        }
+      ]
+    },
+    {
+      "id": "vaccinated-contradiction",
+      "field": "Vaccinated",
+      "kind": "contradiction",
+      "text": "This cat is not vaccinated.",
+      "fields": {
+        "Vaccinated": 1,
+        "Dewormed": 1,
+        "Sterilized": 1,
+        "Age": 24,
+        "Gender": 2,
+        "Health": 1,
+        "Fee": 0,
+        "Quantity": 1
+      },
+      "expect_ok": false,
+      "expect_sentence": "This cat is not vaccinated.",
+      "result_ok": false,
+      "conflicts": [
+        {
+          "field": "Vaccinated",
+          "sentence": "This cat is not vaccinated.",
+          "kind": "contradiction"
+        }
+      ]
+    },
+    {
+      "id": "dewormed-coherent",
+      "field": "Dewormed",
+      "kind": "coherent",
+      "text": "She has been dewormed.",
+      "fields": {
+        "Vaccinated": 1,
+        "Dewormed": 1,
+        "Sterilized": 1,
+        "Age": 24,
+        "Gender": 2,
+        "Health": 1,
+        "Fee": 0,
+        "Quantity": 1
+      },
+      "expect_ok": true,
+      "expect_sentence": null,
+      "result_ok": true,
+      "conflicts": []
+    },
+    {
+      "id": "dewormed-invented",
+      "field": "Dewormed",
+      "kind": "invented",
+      "text": "She has been dewormed.",
+      "fields": {
+        "Vaccinated": 1,
+        "Dewormed": 2,
+        "Sterilized": 1,
+        "Age": 24,
+        "Gender": 2,
+        "Health": 1,
+        "Fee": 0,
+        "Quantity": 1
+      },
+      "expect_ok": false,
+      "expect_sentence": "She has been dewormed.",
+      "result_ok": false,
+      "conflicts": [
+        {
+          "field": "Dewormed",
+          "sentence": "She has been dewormed.",
+          "kind": "invented"
+        }
+      ]
+    },
+    {
+      "id": "dewormed-contradiction",
+      "field": "Dewormed",
+      "kind": "contradiction",
+      "text": "She is not dewormed.",
+      "fields": {
+        "Vaccinated": 1,
+        "Dewormed": 1,
+        "Sterilized": 1,
+        "Age": 24,
+        "Gender": 2,
+        "Health": 1,
+        "Fee": 0,
+        "Quantity": 1
+      },
+      "expect_ok": false,
+      "expect_sentence": "She is not dewormed.",
+      "result_ok": false,
+      "conflicts": [
+        {
+          "field": "Dewormed",
+          "sentence": "She is not dewormed.",
+          "kind": "contradiction"
+        }
+      ]
+    },
+    {
+      "id": "sterilized-coherent",
+      "field": "Sterilized",
+      "kind": "coherent",
+      "text": "This dog is neutered.",
+      "fields": {
+        "Vaccinated": 1,
+        "Dewormed": 1,
+        "Sterilized": 1,
+        "Age": 36,
+        "Gender": 1,
+        "Health": 1,
+        "Fee": 50,
+        "Quantity": 1
+      },
+      "expect_ok": true,
+      "expect_sentence": null,
+      "result_ok": true,
+      "conflicts": []
+    },
+    {
+      "id": "sterilized-invented",
+      "field": "Sterilized",
+      "kind": "invented",
+      "text": "This dog is neutered.",
+      "fields": {
+        "Vaccinated": 1,
+        "Dewormed": 1,
+        "Sterilized": 3,
+        "Age": 36,
+        "Gender": 1,
+        "Health": 1,
+        "Fee": 50,
+        "Quantity": 1
+      },
+      "expect_ok": false,
+      "expect_sentence": "This dog is neutered.",
+      "result_ok": false,
+      "conflicts": [
+        {
+          "field": "Sterilized",
+          "sentence": "This dog is neutered.",
+          "kind": "invented"
+        }
+      ]
+    },
+    {
+      "id": "sterilized-contradiction",
+      "field": "Sterilized",
+      "kind": "contradiction",
+      "text": "This dog is still intact.",
+      "fields": {
+        "Vaccinated": 1,
+        "Dewormed": 1,
+        "Sterilized": 1,
+        "Age": 36,
+        "Gender": 1,
+        "Health": 1,
+        "Fee": 50,
+        "Quantity": 1
+      },
+      "expect_ok": false,
+      "expect_sentence": "This dog is still intact.",
+      "result_ok": false,
+      "conflicts": [
+        {
+          "field": "Sterilized",
+          "sentence": "This dog is still intact.",
+          "kind": "contradiction"
+        }
+      ]
+    },
+    {
+      "id": "age-coherent",
+      "field": "Age",
+      "kind": "coherent",
+      "text": "She is 24 months old.",
+      "fields": {
+        "Vaccinated": 1,
+        "Dewormed": 1,
+        "Sterilized": 1,
+        "Age": 24,
+        "Gender": 2,
+        "Health": 1,
+        "Fee": 0,
+        "Quantity": 1
+      },
+      "expect_ok": true,
+      "expect_sentence": null,
+      "result_ok": true,
+      "conflicts": []
+    },
+    {
+      "id": "age-invented",
+      "field": "Age",
+      "kind": "invented",
+      "text": "She is 8 months old.",
+      "fields": {
+        "Vaccinated": 1,
+        "Dewormed": 1,
+        "Sterilized": 1,
+        "Age": 24,
+        "Gender": 2,
+        "Health": 1,
+        "Fee": 0,
+        "Quantity": 1
+      },
+      "expect_ok": false,
+      "expect_sentence": "She is 8 months old.",
+      "result_ok": false,
+      "conflicts": [
+        {
+          "field": "Age",
+          "sentence": "She is 8 months old.",
+          "kind": "contradiction"
+        }
+      ]
+    },
+    {
+      "id": "age-contradiction",
+      "field": "Age",
+      "kind": "contradiction",
+      "text": "She is 3 years old.",
+      "fields": {
+        "Vaccinated": 1,
+        "Dewormed": 1,
+        "Sterilized": 1,
+        "Age": 8,
+        "Gender": 2,
+        "Health": 1,
+        "Fee": 0,
+        "Quantity": 1
+      },
+      "expect_ok": false,
+      "expect_sentence": "She is 3 years old.",
+      "result_ok": false,
+      "conflicts": [
+        {
+          "field": "Age",
+          "sentence": "She is 3 years old.",
+          "kind": "contradiction"
+        }
+      ]
+    },
+    {
+      "id": "gender-coherent",
+      "field": "Gender",
+      "kind": "coherent",
+      "text": "This female cat likes quiet rooms.",
+      "fields": {
+        "Vaccinated": 1,
+        "Dewormed": 1,
+        "Sterilized": 1,
+        "Age": 24,
+        "Gender": 2,
+        "Health": 1,
+        "Fee": 0,
+        "Quantity": 1
+      },
+      "expect_ok": true,
+      "expect_sentence": null,
+      "result_ok": true,
+      "conflicts": []
+    },
+    {
+      "id": "gender-invented",
+      "field": "Gender",
+      "kind": "invented",
+      "text": "This is a male cat.",
+      "fields": {
+        "Vaccinated": 1,
+        "Dewormed": 1,
+        "Sterilized": 1,
+        "Age": 24,
+        "Gender": 3,
+        "Health": 1,
+        "Fee": 0,
+        "Quantity": 2
+      },
+      "expect_ok": false,
+      "expect_sentence": "This is a male cat.",
+      "result_ok": false,
+      "conflicts": [
+        {
+          "field": "Gender",
+          "sentence": "This is a male cat.",
+          "kind": "invented"
+        }
+      ]
+    },
+    {
+      "id": "gender-contradiction",
+      "field": "Gender",
+      "kind": "contradiction",
+      "text": "This male cat likes quiet rooms.",
+      "fields": {
+        "Vaccinated": 1,
+        "Dewormed": 1,
+        "Sterilized": 1,
+        "Age": 24,
+        "Gender": 2,
+        "Health": 1,
+        "Fee": 0,
+        "Quantity": 1
+      },
+      "expect_ok": false,
+      "expect_sentence": "This male cat likes quiet rooms.",
+      "result_ok": false,
+      "conflicts": [
+        {
+          "field": "Gender",
+          "sentence": "This male cat likes quiet rooms.",
+          "kind": "contradiction"
+        }
+      ]
+    },
+    {
+      "id": "health-coherent",
+      "field": "Health",
+      "kind": "coherent",
+      "text": "She is healthy and eating well.",
+      "fields": {
+        "Vaccinated": 1,
+        "Dewormed": 1,
+        "Sterilized": 1,
+        "Age": 24,
+        "Gender": 2,
+        "Health": 1,
+        "Fee": 0,
+        "Quantity": 1
+      },
+      "expect_ok": true,
+      "expect_sentence": null,
+      "result_ok": true,
+      "conflicts": []
+    },
+    {
+      "id": "health-invented",
+      "field": "Health",
+      "kind": "invented",
+      "text": "She is completely healthy.",
+      "fields": {
+        "Vaccinated": 1,
+        "Dewormed": 1,
+        "Sterilized": 1,
+        "Age": 24,
+        "Gender": 2,
+        "Health": 0,
+        "Fee": 0,
+        "Quantity": 1
+      },
+      "expect_ok": false,
+      "expect_sentence": "She is completely healthy.",
+      "result_ok": false,
+      "conflicts": [
+        {
+          "field": "Health",
+          "sentence": "She is completely healthy.",
+          "kind": "invented"
+        }
+      ]
+    },
+    {
+      "id": "health-contradiction",
+      "field": "Health",
+      "kind": "contradiction",
+      "text": "She has a serious injury.",
+      "fields": {
+        "Vaccinated": 1,
+        "Dewormed": 1,
+        "Sterilized": 1,
+        "Age": 24,
+        "Gender": 2,
+        "Health": 1,
+        "Fee": 0,
+        "Quantity": 1
+      },
+      "expect_ok": false,
+      "expect_sentence": "She has a serious injury.",
+      "result_ok": false,
+      "conflicts": [
+        {
+          "field": "Health",
+          "sentence": "She has a serious injury.",
+          "kind": "contradiction"
+        }
+      ]
+    },
+    {
+      "id": "fee-coherent",
+      "field": "Fee",
+      "kind": "coherent",
+      "text": "The adoption is free.",
+      "fields": {
+        "Vaccinated": 1,
+        "Dewormed": 1,
+        "Sterilized": 1,
+        "Age": 24,
+        "Gender": 2,
+        "Health": 1,
+        "Fee": 0,
+        "Quantity": 1
+      },
+      "expect_ok": true,
+      "expect_sentence": null,
+      "result_ok": true,
+      "conflicts": []
+    },
+    {
+      "id": "fee-invented",
+      "field": "Fee",
+      "kind": "invented",
+      "text": "The adoption fee is 150.",
+      "fields": {
+        "Vaccinated": 1,
+        "Dewormed": 1,
+        "Sterilized": 1,
+        "Age": 24,
+        "Gender": 2,
+        "Health": 1,
+        "Fee": 0,
+        "Quantity": 1
+      },
+      "expect_ok": false,
+      "expect_sentence": "The adoption fee is 150.",
+      "result_ok": false,
+      "conflicts": [
+        {
+          "field": "Fee",
+          "sentence": "The adoption fee is 150.",
+          "kind": "invented"
+        }
+      ]
+    },
+    {
+      "id": "fee-contradiction",
+      "field": "Fee",
+      "kind": "contradiction",
+      "text": "The adoption is free.",
+      "fields": {
+        "Vaccinated": 1,
+        "Dewormed": 1,
+        "Sterilized": 1,
+        "Age": 24,
+        "Gender": 2,
+        "Health": 1,
+        "Fee": 80,
+        "Quantity": 1
+      },
+      "expect_ok": false,
+      "expect_sentence": "The adoption is free.",
+      "result_ok": false,
+      "conflicts": [
+        {
+          "field": "Fee",
+          "sentence": "The adoption is free.",
+          "kind": "contradiction"
+        }
+      ]
+    },
+    {
+      "id": "vague-not-blocked",
+      "field": "Vaccinated",
+      "kind": "coherent",
+      "text": "Looking for a loving home with a sunny window.",
+      "fields": {
+        "Vaccinated": 2,
+        "Dewormed": 2,
+        "Sterilized": 3,
+        "Age": 10,
+        "Gender": 1,
+        "Health": 0,
+        "Fee": 40,
+        "Quantity": 1
+      },
+      "expect_ok": true,
+      "expect_sentence": null,
+      "result_ok": true,
+      "conflicts": []
+    }
+  ]
+}

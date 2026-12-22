@@ -1,0 +1,26 @@
+{
+  "source": "Kaggle notebook Bio Rescue section",
+  "note": "Public artefacts contain the compact text model, aggregate metrics, synthetic reference scores and the synthetic fact-checker suite. Original descriptions are not included.",
+  "files": [
+    {
+      "name": "bio_rescue.json",
+      "bytes": 72207,
+      "sha256": "7e3feefed7483c869168f95a2cfb4025fda9daa9c46ab841d131c79e2688d463"
+    },
+    {
+      "name": "bio_rescue_metrics.json",
+      "bytes": 1090,
+      "sha256": "5dceb21ed1ae8b51a5ee8279876dcd19a7274d0eddd5d91fe78a07f571febe58"
+    },
+    {
+      "name": "bio_rescue_reference.json",
+      "bytes": 849,
+      "sha256": "03f9b534a01c60f2bb2a9c1d3cb5fc9ce0e26aa66129f1dcbf0611a3a6ee0fad"
+    },
+    {
+      "name": "bio_rescue_fact_checker_suite.json",
+      "bytes": 12385,
+      "sha256": "3c53dc22a7004bd6ae5f6ce93f3b68551c7566ae8a417fbf3d8953c66b7a0ebf"
+    }
+  ]
+}
