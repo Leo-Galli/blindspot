@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "node --test tests/smoke.test.mjs tests/visibility-debt-artifacts.test.mjs tests/vision-artifacts.test.mjs tests/bio-rescue-artifacts.test.mjs"
+    "test": "node --test tests/smoke.test.mjs tests/visibility-debt-artifacts.test.mjs tests/vision-artifacts.test.mjs tests/bio-rescue-artifacts.test.mjs tests/anti-bot-artifacts.test.mjs"
   },
   "dependencies": {
     "next": "16.5.3",

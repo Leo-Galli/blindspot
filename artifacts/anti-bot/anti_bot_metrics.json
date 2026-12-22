@@ -1,0 +1,59 @@
+{
+  "seed": 42,
+  "n_splits": 5,
+  "threshold": 0.5,
+  "positive_class": "synthetic_abuse",
+  "sessions": 1200,
+  "human_sessions": 600,
+  "abuse_sessions": 600,
+  "classifier": {
+    "precision": 0.988313856427379,
+    "recall": 0.9866666666666667,
+    "pr_auc": 0.9990119094408905
+  },
+  "combined_filter": {
+    "precision": 0.9884297520661157,
+    "recall": 0.9966666666666667,
+    "pr_auc": 0.9998502036509853
+  },
+  "family_block_rates": [
+    {
+      "family": "contradiction",
+      "sessions": 100,
+      "combined_block_rate": 1.0
+    },
+    {
+      "family": "human",
+      "sessions": 600,
+      "combined_block_rate": 0.011666666666666667
+    },
+    {
+      "family": "mixed",
+      "sessions": 100,
+      "combined_block_rate": 1.0
+    },
+    {
+      "family": "pasted_bio",
+      "sessions": 100,
+      "combined_block_rate": 1.0
+    },
+    {
+      "family": "spam_bio",
+      "sessions": 100,
+      "combined_block_rate": 1.0
+    },
+    {
+      "family": "too_fast",
+      "sessions": 100,
+      "combined_block_rate": 0.98
+    },
+    {
+      "family": "unchanged_photo",
+      "sessions": 100,
+      "combined_block_rate": 1.0
+    }
+  ],
+  "json_bytes": 2385,
+  "export_reconstruction_max_delta": 3.3306690738754696e-16,
+  "note": "Anti-bot metrics come from synthetic human sessions and documented synthetic attacks. They are not measurements of real PetFinder.my traffic or real bots. Sponsors, bounties and demo sessions remain synthetic or simulated."
+}

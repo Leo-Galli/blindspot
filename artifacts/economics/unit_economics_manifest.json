@@ -1,0 +1,11 @@
+{
+  "source": "Kaggle notebook unit economics section",
+  "note": "The table uses declared hypotheses and simulated funds. It is not a record of money raised.",
+  "files": [
+    {
+      "name": "unit_economics.json",
+      "bytes": 2876,
+      "sha256": "458c15f603b65ade83e05781606e57789eadd2a684b0de7825f341e8d9d84973"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "synthetic": true,
+  "note": "These reference rows are synthetic feature vectors written for score parity. They are not competition records.",
+  "predictions": [
+    {
+      "family": "human",
+      "features": {
+        "duration_s": 132.13260807583157,
+        "chars_per_second": 1.6422895389718077,
+        "keystroke_mean_ms": 155.88383709252867,
+        "keystroke_std_ms": 54.0420156131801,
+        "keystroke_cv": 0.3466813277190639,
+        "paste_events": 1.0,
+        "paste_char_ratio": 0.07550278012770634,
+        "phash_hamming": 14.0,
+        "duplicate_hamming": 64.0,
+        "unique_token_ratio": 0.6855702707530826,
+        "repeat_ratio": 0.11316248214749394,
+        "fact_conflicts": 0.0,
+        "edit_events": 16.0,
+        "max_idle_s": 7.87891741639624
+      },
+      "probability": 0.07344352641909842
+    },
+    {
+      "family": "human",
+      "features": {
+        "duration_s": 114.96225327970495,
+        "chars_per_second": 1.4004596761711385,
+        "keystroke_mean_ms": 180.59472554816227,
+        "keystroke_std_ms": 78.81473017592396,
+        "keystroke_cv": 0.4364176746397009,
+        "paste_events": 2.0,
+        "paste_char_ratio": 0.07347224539854283,
+        "phash_hamming": 20.0,
+        "duplicate_hamming": 28.0,
+        "unique_token_ratio": 0.6359645362287152,
+        "repeat_ratio": 0.003510806573664671,
+        "fact_conflicts": 0.0,
+        "edit_events": 12.0,
+        "max_idle_s": 3.637657012318205
+      },
+      "probability": 0.0011022996653669678
+    },
+    {
+      "family": "too_fast",
+      "features": {
+        "duration_s": 14.821287702540378,
+        "chars_per_second": 8.703697181310995,
+        "keystroke_mean_ms": 28.192903311844592,
+        "keystroke_std_ms": 3.9144511028451845,
+        "keystroke_cv": 0.13884526398530295,
+        "paste_events": 1.0,
+        "paste_char_ratio": 0.07841141721071303,
+        "phash_hamming": 18.0,
+        "duplicate_hamming": 18.0,
+        "unique_token_ratio": 0.7282075646270918,
+        "repeat_ratio": 0.002225982813962588,
+        "fact_conflicts": 0.0,
+        "edit_events": 9.0,
+        "max_idle_s": 0.35916944915986926
+      },
+      "probability": 0.9933863151116552
+    },
+    {
+      "family": "unchanged_photo",
+      "features": {
+        "duration_s": 81.54693917254343,
+        "chars_per_second": 2.3422093083820985,
+        "keystroke_mean_ms": 105.99371208499991,
+        "keystroke_std_ms": 69.31099267505628,
+        "keystroke_cv": 0.6539160796583242,
+        "paste_events": 0.0,
+        "paste_char_ratio": 0.032456922397092566,
+        "phash_hamming": 0.0,
+        "duplicate_hamming": 64.0,
+        "unique_token_ratio": 0.8551673328486964,
+        "repeat_ratio": 0.06885278999139292,
+        "fact_conflicts": 0.0,
+        "edit_events": 15.0,
+        "max_idle_s": 5.421045603669795
+      },
+      "probability": 0.9666491149496557
+    }
+  ]
+}

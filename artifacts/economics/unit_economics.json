@@ -1,0 +1,92 @@
+{
+  "users": 1000,
+  "period": "one month",
+  "hosting": {
+    "provider": "GitHub Pages",
+    "site_limit_bytes": 1000000000,
+    "bandwidth_soft_limit_bytes": 100000000000,
+    "shell_allowance_bytes": 2621440,
+    "shell_allowance_note": "Planning allowance for HTML, JavaScript, CSS and fonts. Not a measured production bundle.",
+    "onnx_bytes": 3403658,
+    "bio_rescue_bytes": 72207,
+    "anti_bot_bytes": 2385,
+    "first_visit_bytes": 6099690,
+    "revisit_bytes": 2621440,
+    "monthly_bandwidth_bytes": 11342570000,
+    "covered_by_free_plan": true,
+    "hosting_usd": 0.0,
+    "inference_server_usd": 0.0
+  },
+  "scenarios": [
+    {
+      "scenario": "prudent",
+      "hypotheses": {
+        "users": 1000,
+        "mission_completion_rate": 0.2,
+        "pass_rate": 0.4,
+        "mean_bounty_usd": 0.5,
+        "animal_cap_usd": 2.0,
+        "flyer_checkout_rate": 0.02,
+        "flyer_price_usd": 3.0,
+        "visits_per_user": 3,
+        "hosting_usd": 0.0,
+        "inference_server_usd": 0.0,
+        "funds_are_simulated": true
+      },
+      "completing_users": 200.0,
+      "passing_missions": 80.0,
+      "simulated_bounty_funds_usd": 40.0,
+      "simulated_flyer_funds_usd": 60.0,
+      "simulated_expected_funds_usd": 100.0,
+      "operating_cost_usd": 0.0,
+      "margin_usd": 100.0
+    },
+    {
+      "scenario": "medium",
+      "hypotheses": {
+        "users": 1000,
+        "mission_completion_rate": 0.4,
+        "pass_rate": 0.6,
+        "mean_bounty_usd": 1.0,
+        "animal_cap_usd": 2.0,
+        "flyer_checkout_rate": 0.08,
+        "flyer_price_usd": 3.0,
+        "visits_per_user": 3,
+        "hosting_usd": 0.0,
+        "inference_server_usd": 0.0,
+        "funds_are_simulated": true
+      },
+      "completing_users": 400.0,
+      "passing_missions": 240.0,
+      "simulated_bounty_funds_usd": 240.0,
+      "simulated_flyer_funds_usd": 240.0,
+      "simulated_expected_funds_usd": 480.0,
+      "operating_cost_usd": 0.0,
+      "margin_usd": 480.0
+    },
+    {
+      "scenario": "optimistic",
+      "hypotheses": {
+        "users": 1000,
+        "mission_completion_rate": 0.7,
+        "pass_rate": 0.8,
+        "mean_bounty_usd": 1.5,
+        "animal_cap_usd": 2.0,
+        "flyer_checkout_rate": 0.15,
+        "flyer_price_usd": 3.0,
+        "visits_per_user": 3,
+        "hosting_usd": 0.0,
+        "inference_server_usd": 0.0,
+        "funds_are_simulated": true
+      },
+      "completing_users": 700.0,
+      "passing_missions": 560.0,
+      "simulated_bounty_funds_usd": 840.0,
+      "simulated_flyer_funds_usd": 450.0,
+      "simulated_expected_funds_usd": 1290.0,
+      "operating_cost_usd": 0.0,
+      "margin_usd": 1290.0
+    }
+  ],
+  "note": "Expected funds are simulated. Sponsors, bounties and flyer checkouts are not real payments. Operating cost is hosting plus server inference for 1,000 active users in one month."
+}

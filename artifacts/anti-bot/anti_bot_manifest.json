@@ -1,0 +1,21 @@
+{
+  "source": "Kaggle notebook anti-bot section",
+  "note": "Public artefacts contain the compact anti-bot model, aggregate metrics on synthetic sessions and synthetic reference scores. Session logs are not included.",
+  "files": [
+    {
+      "name": "anti_bot.json",
+      "bytes": 2385,
+      "sha256": "961390b5d80aff80beb955d706ebca0fb0d66f328429b23a092f4b257d90c26e"
+    },
+    {
+      "name": "anti_bot_metrics.json",
+      "bytes": 1475,
+      "sha256": "4e0b8d8747110e75836b0afb4b76ffab96e46774b666bea41562eec091cab877"
+    },
+    {
+      "name": "anti_bot_reference.json",
+      "bytes": 2893,
+      "sha256": "0e7c2538a914fd38f596cf696935679e2eef097679d1e1e23d2642e25bc124ae"
+    }
+  ]
+}
