@@ -1,0 +1,16 @@
+{
+  "source": "Kaggle kernel anotherhorizon/blindspot-starter-dataset-eda version 4",
+  "note": "Public artefacts contain aggregate metrics and synthetic demonstration scores only. Fitted LightGBM files stay on Kaggle because they encode category values from the competition table.",
+  "files": [
+    {
+      "name": "visibility_debt_metrics.json",
+      "bytes": 3126,
+      "sha256": "ab05c1094d7bf3afee8deb8053f6d319b99b000470b71927badd3241c0db5611"
+    },
+    {
+      "name": "visibility_debt_demo_synthetic.json",
+      "bytes": 20111,
+      "sha256": "2c5bdced4bf090b0acaa500d6abeec12cb7a6223374af87d63ff383f837e7a7e"
+    }
+  ]
+}
