@@ -1,3 +1,5 @@
+import catalog from "@/public/photos/catalog.json"
+
 export default function CreditsPage() {
   return (
     <main id="main">
@@ -41,6 +43,17 @@ export default function CreditsPage() {
           A copy of the same dataset on another host may declare a different
           license. This project follows the official VGG page.
         </p>
+        <p>
+          The demonstration uses these resized files. Each file stays under CC
+          BY-SA 4.0. The source file name is the original Oxford-IIIT file.
+        </p>
+        <ul className="plain-list">
+          {catalog.photos.map((photo) => (
+            <li key={photo.demo_id}>
+              {photo.file}: {photo.source_file}, {photo.species}, {photo.license}
+            </li>
+          ))}
+        </ul>
       </section>
       <section aria-labelledby="fonts-heading">
         <h2 id="fonts-heading">Fonts</h2>

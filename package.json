@@ -4,16 +4,17 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/flatten-export-segments.mjs",
+    "build": "node scripts/copy-ort-wasm.mjs && next build && node scripts/flatten-export-segments.mjs",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "serve": "node scripts/serve-static.mjs",
-    "test": "node --test tests/smoke.test.mjs tests/visibility-debt-artifacts.test.mjs tests/vision-artifacts.test.mjs tests/bio-rescue-artifacts.test.mjs tests/anti-bot-artifacts.test.mjs",
+    "test": "node --experimental-strip-types --test tests/smoke.test.mjs tests/visibility-debt-artifacts.test.mjs tests/vision-artifacts.test.mjs tests/bio-rescue-artifacts.test.mjs tests/anti-bot-artifacts.test.mjs tests/phash.test.mjs",
     "test:e2e": "playwright test"
   },
   "dependencies": {
     "next": "16.5.3",
+    "onnxruntime-web": "1.31.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

@@ -18,6 +18,7 @@ test("static shell routes and self-hosted fonts are present", () => {
   const routes = [
     "app/page.tsx",
     "app/arena/page.tsx",
+    "app/arena/mission/[id]/page.tsx",
     "app/flyer/page.tsx",
     "app/credits/page.tsx",
     "app/privacy/page.tsx",
@@ -29,4 +30,12 @@ test("static shell routes and self-hosted fonts are present", () => {
   assert.match(readFileSync("app/layout.tsx", "utf8"), /next\/font\/local/)
   assert.match(readFileSync("package.json", "utf8"), /flatten-export-segments/)
   assert.match(readFileSync("next.config.ts", "utf8"), /trailingSlash:\s*true/)
+  assert.match(readFileSync("app/arena/page.tsx", "utf8"), /observational/i)
+  const catalog = JSON.parse(readFileSync("public/photos/catalog.json", "utf8"))
+  assert.equal(catalog.license, "CC BY-SA 4.0")
+  assert.equal(catalog.photos.length, 24)
+  assert.equal(
+    catalog.photos.some((photo) => photo.source_file === "Abyssinian_101.jpg"),
+    false,
+  )
 })

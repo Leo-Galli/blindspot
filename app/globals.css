@@ -256,6 +256,101 @@ main {
   margin-bottom: 0.55rem;
 }
 
+.arena-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.arena-card {
+  display: grid;
+  gap: 0.85rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.9rem;
+}
+
+.arena-card img {
+  width: 100%;
+  max-width: 16rem;
+  height: auto;
+  display: block;
+}
+
+@media (min-width: 800px) {
+  .arena-card {
+    grid-template-columns: 12rem 1fr;
+    align-items: start;
+  }
+}
+
+.photo-stage {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.75rem;
+  margin: 0 0 1rem;
+}
+
+.photo-canvas {
+  display: block;
+  width: 100%;
+  max-width: 40rem;
+  height: auto;
+  background: #1a2421;
+}
+
+.photo-help,
+.photo-rescue > p {
+  max-width: 68ch;
+}
+
+.photo-controls fieldset {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  margin: 0 0 1rem;
+  padding: 0.85rem 1rem 1rem;
+}
+
+.photo-controls label {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0 0 0.85rem;
+  max-width: 32rem;
+}
+
+.photo-controls input[type="range"] {
+  width: 100%;
+  min-height: 44px;
+  accent-color: var(--accent);
+}
+
+.photo-controls input[type="range"]:focus-visible,
+.photo-actions button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.photo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+}
+
+.flag-list {
+  columns: 1;
+  max-width: 40rem;
+  padding-left: 1.2rem;
+}
+
+@media (min-width: 800px) {
+  .flag-list {
+    columns: 2;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     scroll-behavior: auto;

@@ -97,7 +97,7 @@ test("theme choice persists across reload", async ({ page }) => {
 
 test("credits page cites the verified Oxford-IIIT license", async ({ page }) => {
   await page.goto("/credits/")
-  await expect(page.getByText("CC BY-SA 4.0")).toBeVisible()
+  await expect(page.getByRole("link", { name: "CC BY-SA 4.0" })).toBeVisible()
   await expect(page.getByText("Oxford-IIIT Pet Dataset")).toBeVisible()
   await expect(
     page.getByText("copyright remains with the original owners"),

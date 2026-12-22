@@ -1,6 +1,17 @@
+import Link from "next/link"
 import { DemoNotices } from "@/components/demo-notices"
+import {
+  OBSERVATIONAL_NOTE,
+  SYNTHETIC_NOTE,
+  formatDebt,
+  photoById,
+  profileTitle,
+  rankedProfiles,
+} from "@/lib/demo-catalog"
 
 export default function ArenaPage() {
+  const profiles = rankedProfiles()
+
   return (
     <main id="main">
       <h1>Listing Rescue Arena</h1>
@@ -17,18 +28,46 @@ export default function ArenaPage() {
           reference presentation), with the same intrinsic traits. LongStay
           means AdoptionSpeed = 4 in the historical table.
         </p>
-        <p>
-          This figure is an observational estimate, not a demonstrated causal
-          effect. Changing a photo or a description is not shown here to cause
-          a faster adoption.
-        </p>
+        <p>{OBSERVATIONAL_NOTE}</p>
       </aside>
       <section aria-labelledby="list-heading">
         <h2 id="list-heading">Demonstration list</h2>
-        <p role="status">
-          No animals are listed on this shell yet. The ranked demonstration
-          list is not loaded here.
-        </p>
+        <p>{SYNTHETIC_NOTE}</p>
+        {profiles.length === 0 ? (
+          <p role="status">No animals are listed. The demonstration artefact is empty.</p>
+        ) : (
+          <ol className="arena-list">
+            {profiles.map((profile) => {
+              const photo = photoById(profile.demo_id)
+              return (
+                <li key={profile.demo_id} className="arena-card">
+                  {photo ? (
+                    // Static export serves these files directly. The default Next.js image loader is unavailable.
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={`/photos/${photo.file}`}
+                      alt={photo.alt}
+                      width={photo.width}
+                      height={photo.height}
+                    />
+                  ) : null}
+                  <div>
+                    <h3>{profileTitle(profile)}</h3>
+                    <p>
+                      Visibility Debt {formatDebt(profile.visibility_debt)}. Age{" "}
+                      {profile.Age} months.
+                    </p>
+                    <p>
+                      <Link className="button-link" href={`/arena/mission/${profile.demo_id}`}>
+                        Open Photo Rescue
+                      </Link>
+                    </p>
+                  </div>
+                </li>
+              )
+            })}
+          </ol>
+        )}
       </section>
     </main>
   )
