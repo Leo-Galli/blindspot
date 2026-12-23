@@ -13,7 +13,6 @@ export default function FlyerPage() {
   return (
     <main id="main">
       <div className="page-header">
-        <p className="eyebrow">Channel B · On-device flyer tool</p>
         <h1>Flyer Optimizer</h1>
         <p className="lede">
           For someone who has lost a dog or a cat. Optimize a real photograph and

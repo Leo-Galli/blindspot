@@ -13,7 +13,6 @@ export default function CreditsPage() {
   return (
     <main id="main">
       <div className="page-header">
-        <p className="eyebrow">Attribution and licenses</p>
         <h1>Credits</h1>
         <p className="lede">
           Public pages in this demo do not use PetFinder.my photos or listing

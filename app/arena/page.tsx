@@ -24,18 +24,17 @@ export default function ArenaPage() {
   return (
     <main id="main">
       <div className="page-header">
-        <p className="eyebrow">Channel A · Free browser missions</p>
         <h1>Listing Rescue Arena</h1>
         <p className="lede">
-          Channel A is free and runs in the browser. Demonstration profiles are
-          synthetic. They are not PetFinder.my listings and they do not use
-          competition photos or original descriptions.
+          Free missions that run entirely in the browser. Profiles are synthetic
+          and do not use PetFinder.my listings, competition photos, or original
+          descriptions.
         </p>
       </div>
       <DemoNotices />
-      <aside className="notice notice-accent" aria-labelledby="debt-heading">
+      <aside className="observational-band" aria-labelledby="debt-heading">
         <h2 id="debt-heading">Visibility Debt</h2>
-        <p className="formula">
+        <p>
           VisibilityDebt = P(LongStay | real presentation) - P(LongStay |
           reference presentation), with the same intrinsic traits. LongStay
           means AdoptionSpeed = 4 in the historical table.
@@ -48,7 +47,9 @@ export default function ArenaPage() {
           <p>{SYNTHETIC_NOTE}</p>
         </div>
         {profiles.length === 0 ? (
-          <p role="status">No animals are listed. The demonstration artefact is empty.</p>
+          <p role="status">
+            No animals are listed. The demonstration artefact is empty.
+          </p>
         ) : (
           <ol className="arena-list">
             {profiles.map((profile) => {
@@ -66,18 +67,16 @@ export default function ArenaPage() {
                     />
                   ) : null}
                   <div className="arena-card-body">
-                    <div className="arena-card-head">
-                      <h3>{profileTitle(profile)}</h3>
-                      <span className="metric-pill">
-                        Debt {formatDebt(profile.visibility_debt)}
-                      </span>
-                    </div>
+                    <h3>{profileTitle(profile)}</h3>
                     <p className="arena-meta">
-                      Visibility Debt {formatDebt(profile.visibility_debt)}. Age{" "}
+                      Visibility Debt {formatDebt(profile.visibility_debt)}, age{" "}
                       {profile.Age} months.
                     </p>
                     <p className="arena-action">
-                      <Link className="button-link" href={`/arena/mission/${profile.demo_id}`}>
+                      <Link
+                        className="text-cta"
+                        href={`/arena/mission/${profile.demo_id}`}
+                      >
                         Open Photo Rescue
                       </Link>
                     </p>

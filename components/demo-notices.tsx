@@ -1,16 +1,11 @@
 export function DemoNotices() {
   return (
-    <aside className="notice notice-banner" aria-label="Demo notices">
-      <div className="notice-pills" aria-hidden="true">
-        <span className="pill">Simulated payments</span>
-        <span className="pill">Fictional sponsors</span>
-        <span className="pill">On-device photos</span>
-      </div>
+    <aside className="notice" aria-label="Demo notices">
       <p>
-        This is a static demo. Payments are simulated. Sponsors are fictional
-        sponsors. Demonstration profiles, users, and bot sessions are synthetic.
+        Static browser demo. Payments are simulated, sponsors are fictional
+        sponsors, and demonstration profiles, users, and bot sessions are
+        synthetic. Photos stay on this device and are never uploaded.
       </p>
-      <p>Photos stay on this device. They are not sent to a server.</p>
     </aside>
   )
 }

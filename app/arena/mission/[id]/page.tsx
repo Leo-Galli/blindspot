@@ -68,7 +68,7 @@ export default async function MissionPage({
         <p className="lede">{profileTitle(profile)}</p>
       </div>
       <DemoNotices />
-      <aside className="notice notice-accent" aria-labelledby="mission-debt-heading">
+      <aside className="observational-band" aria-labelledby="mission-debt-heading">
         <h2 id="mission-debt-heading">Visibility Debt</h2>
         <p>Visibility Debt {formatDebt(profile.visibility_debt)}.</p>
         <p>{OBSERVATIONAL_NOTE}</p>

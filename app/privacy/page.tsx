@@ -11,7 +11,6 @@ export default function PrivacyPage() {
   return (
     <main id="main">
       <div className="page-header">
-        <p className="eyebrow">Local-first processing</p>
         <h1>Privacy</h1>
         <p className="lede">
           Blindspot is a static demo. Inference runs in the browser.

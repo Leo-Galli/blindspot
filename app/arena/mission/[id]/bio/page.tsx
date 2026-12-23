@@ -67,7 +67,7 @@ export default async function BioRescuePage({
         <p className="lede">{profileTitle(profile)}</p>
       </div>
       <DemoNotices />
-      <aside className="notice notice-accent" aria-labelledby="bio-debt-heading">
+      <aside className="observational-band" aria-labelledby="bio-debt-heading">
         <h2 id="bio-debt-heading">Visibility Debt</h2>
         <p>Visibility Debt {formatDebt(profile.visibility_debt)}.</p>
         <p>{OBSERVATIONAL_NOTE}</p>

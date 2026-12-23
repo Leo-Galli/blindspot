@@ -68,7 +68,7 @@ export default async function OutcomePage({
         <p className="lede">{profileTitle(profile)}</p>
       </div>
       <DemoNotices />
-      <aside className="notice notice-accent" aria-labelledby="outcome-debt-heading">
+      <aside className="observational-band" aria-labelledby="outcome-debt-heading">
         <h2 id="outcome-debt-heading">Visibility Debt</h2>
         <p>Visibility Debt {formatDebt(profile.visibility_debt)}.</p>
         <p>{OBSERVATIONAL_NOTE}</p>
