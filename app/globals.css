@@ -20,6 +20,8 @@ html[data-theme="light"] {
   --hero: #101418;
   --hero-text: #f3f6f7;
   --hero-muted: #b7c2c8;
+  --radius: 1.15rem;
+  --radius-control: 999px;
 }
 
 html[data-theme="dark"] {
@@ -41,6 +43,8 @@ html[data-theme="dark"] {
   --hero: #0c1014;
   --hero-text: #f3f6f7;
   --hero-muted: #b7c2c8;
+  --radius: 1.15rem;
+  --radius-control: 999px;
 }
 
 @theme inline {
@@ -70,10 +74,10 @@ body {
 h1,
 h2,
 h3 {
-  font-family: var(--font-serif), Georgia, serif;
-  line-height: 1.12;
-  font-weight: 600;
-  letter-spacing: -0.025em;
+  font-family: var(--font-sans), "Segoe UI", sans-serif;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.035em;
   color: var(--foreground);
 }
 
@@ -134,6 +138,7 @@ textarea:focus-visible {
   background: var(--surface-input);
   color: var(--foreground);
   border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
   padding: 0.65rem 1rem;
 }
 
@@ -145,8 +150,9 @@ textarea:focus-visible {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: var(--background);
-  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--background) 88%, transparent);
+  backdrop-filter: blur(14px);
+  border-bottom: 0;
 }
 
 .site-header-inner,
@@ -178,10 +184,10 @@ main {
 }
 
 .brand {
-  font-family: var(--font-serif), Georgia, serif;
-  font-size: 1.35rem;
-  font-weight: 650;
-  letter-spacing: -0.03em;
+  font-family: var(--font-sans), "Segoe UI", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 750;
+  letter-spacing: -0.04em;
   color: var(--foreground);
   min-height: 44px;
   display: inline-flex;
@@ -206,21 +212,22 @@ main {
   align-items: center;
   min-height: 44px;
   min-width: 44px;
-  padding: 0.3rem 0.5rem;
+  padding: 0.3rem 0.75rem;
   color: var(--muted);
   font-size: 0.95rem;
   font-weight: 550;
-  border-bottom: 2px solid transparent;
+  border-radius: var(--radius-control);
 }
 
 .nav-list a:hover {
   color: var(--foreground);
+  background: var(--surface);
 }
 
 .nav-list a[aria-current="page"] {
   color: var(--foreground);
   font-weight: 700;
-  border-bottom-color: var(--foreground);
+  background: var(--surface);
 }
 
 .button-link,
@@ -231,8 +238,8 @@ main {
   justify-content: center;
   min-height: 44px;
   min-width: 44px;
-  padding: 0.55rem 1.05rem;
-  border-radius: 0;
+  padding: 0.55rem 1.15rem;
+  border-radius: var(--radius-control);
   font: inherit;
   font-weight: 650;
   font-size: 0.95rem;
@@ -327,9 +334,10 @@ main {
 
 .opening {
   display: grid;
-  gap: 0;
+  gap: 1.1rem;
   align-items: stretch;
   width: 100%;
+  padding: 1.1rem 1.15rem 1.25rem;
   background: var(--hero);
   color: var(--hero-text);
 }
@@ -337,9 +345,11 @@ main {
 @media (min-width: 900px) {
   .opening {
     grid-template-columns: minmax(20rem, 0.92fr) minmax(22rem, 1.08fr);
+    gap: 1.5rem;
     height: calc(100vh - 3.95rem);
     max-height: 42rem;
     min-height: 32rem;
+    padding: 1.35rem max(1.35rem, calc(50vw - 36rem));
   }
 }
 
@@ -347,12 +357,12 @@ main {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 2.4rem 1.25rem 2rem;
+  padding: 1.1rem 0.35rem 0.4rem;
 }
 
 @media (min-width: 900px) {
   .opening-copy {
-    padding: 3.2rem 2.6rem 3.2rem max(1.5rem, calc(50vw - 36rem));
+    padding: 1.4rem 0.6rem 1.4rem 0.2rem;
   }
 }
 
@@ -402,8 +412,10 @@ main {
   flex-direction: column;
   margin: 0;
   padding: 0;
-  background: var(--hero);
+  background: #000;
   min-height: 20rem;
+  border-radius: var(--radius);
+  overflow: hidden;
 }
 
 @media (min-width: 900px) {
@@ -451,9 +463,9 @@ main {
 }
 
 .opening-photo figcaption {
-  padding: 0.55rem 1.25rem 0.85rem;
+  padding: 0.55rem 1rem 0.8rem;
   color: var(--hero-muted);
-  background: var(--hero);
+  background: #000;
 }
 
 @media (min-width: 900px) {
@@ -469,10 +481,9 @@ main {
 }
 
 .disclosure-band {
-  border-top: 0;
-  border-bottom: 1px solid var(--border);
-  padding: 1.15rem 0;
-  margin: 0 0 2.4rem;
+  border: 0;
+  padding: 1.15rem 0 0.2rem;
+  margin: 0 0 2.2rem;
 }
 
 .disclosure-band p {
@@ -484,7 +495,6 @@ main {
 
 .paths {
   padding-bottom: 2.5rem;
-  border-bottom: 1px solid var(--border);
 }
 
 .paths > h2 {
@@ -518,6 +528,8 @@ main {
 .path-media {
   margin: 0;
   background: var(--stage);
+  border-radius: var(--radius);
+  overflow: hidden;
 }
 
 .path-media img {
@@ -541,7 +553,6 @@ main {
 
 .how-band {
   padding: 2.5rem 0;
-  border-bottom: 1px solid var(--border);
 }
 
 .how-band > h2 {
@@ -564,8 +575,7 @@ main {
 }
 
 .how-list li {
-  border-top: 1px solid var(--foreground);
-  padding-top: 0.8rem;
+  padding: 0;
 }
 
 .how-step {
@@ -625,8 +635,9 @@ main {
 .gallery-item img {
   aspect-ratio: 4 / 3;
   object-position: center 30%;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.45rem;
   background: var(--stage);
+  border-radius: var(--radius);
 }
 
 .gallery-item span {
@@ -662,16 +673,17 @@ main {
 
 .notice,
 .observational-band {
-  padding: 0.7rem 0 0.7rem 0.85rem;
-  border-left: 2px solid var(--border-strong);
+  padding: 0.9rem 1rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--surface);
   margin: 0 0 0.85rem;
   max-width: 72ch;
 }
 
 .observational-band {
-  border-left-color: var(--foreground);
-  background: transparent;
-  padding: 0.7rem 0 0.7rem 0.85rem;
+  background: var(--surface);
+  padding: 0.9rem 1rem;
   max-width: none;
   margin-bottom: 0.85rem;
 }
@@ -725,8 +737,7 @@ main {
 
 .section-heading {
   margin: 1.35rem 0 1rem;
-  padding-bottom: 0.55rem;
-  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.2rem;
 }
 
 .section-heading p {
@@ -758,16 +769,15 @@ main {
   min-height: 32px;
   display: inline-flex;
   align-items: center;
-  padding: 0;
+  padding: 0.15rem 0.7rem;
   background: transparent;
-  border-bottom: 2px solid transparent;
+  border-radius: var(--radius-control);
 }
 
 .mission-steps li[aria-current="step"] {
   color: var(--foreground);
-  background: transparent;
+  background: var(--surface);
   font-weight: 700;
-  border-bottom-color: var(--foreground);
 }
 
 .arena-list {
@@ -804,6 +814,7 @@ main {
   background: var(--stage);
   overflow: hidden;
   aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
 }
 
 .arena-card img {
@@ -876,6 +887,8 @@ main {
   background: var(--stage);
   padding: 0.55rem;
   margin: 0 0 0.75rem;
+  border-radius: var(--radius);
+  overflow: hidden;
 }
 
 .photo-canvas {
@@ -896,9 +909,10 @@ main {
 .control-panel,
 .bio-panel,
 .outcome-panel {
-  background: transparent;
-  padding: 0.15rem 0 0.4rem;
-  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding: 0.95rem 1rem 0.7rem;
+  border: 0;
+  border-radius: var(--radius);
 }
 
 .score-readout {
@@ -921,9 +935,8 @@ main {
 .checkout-form fieldset,
 .flyer-form fieldset {
   border: 0;
-  border-top: 1px solid var(--border);
   margin: 0 0 1.1rem;
-  padding: 0.9rem 0 0;
+  padding: 0.2rem 0 0;
   max-width: none;
 }
 
@@ -990,7 +1003,6 @@ main {
   grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
   gap: 0;
   margin: 0;
-  border-top: 1px solid var(--border);
   max-width: none;
 }
 
@@ -1031,7 +1043,7 @@ main {
   width: 100%;
   padding: 0.7rem 0.85rem;
   border: 1px solid var(--border-strong);
-  border-radius: 0;
+  border-radius: 0.9rem;
   background: var(--surface-input);
   color: var(--foreground);
   font: inherit;
@@ -1076,7 +1088,8 @@ main {
   width: 100%;
   max-width: 38rem;
   height: auto;
-  border: 1px solid var(--border);
+  border: 0;
+  border-radius: var(--radius);
   background: var(--surface-input);
   margin: 0 0 1.15rem;
 }
@@ -1086,14 +1099,15 @@ main {
 }
 
 .flyer-empty {
-  border-top: 1px solid var(--border);
-  background: transparent;
-  padding: 0.95rem 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 0.95rem 1rem;
   margin: 0 0 1.25rem;
 }
 
 .site-footer {
-  border-top: 1px solid var(--border);
+  border-top: 0;
   padding: 1.7rem 0 2.2rem;
 }
 
@@ -1110,10 +1124,10 @@ main {
 }
 
 .footer-brand {
-  font-family: var(--font-serif), Georgia, serif;
-  font-size: 1.15rem;
-  font-weight: 650;
-  letter-spacing: -0.03em;
+  font-family: var(--font-sans), "Segoe UI", sans-serif;
+  font-size: 1.1rem;
+  font-weight: 750;
+  letter-spacing: -0.04em;
   color: var(--foreground);
   margin-bottom: 0.45rem;
 }
