@@ -10,22 +10,33 @@ export const metadata = buildPageMetadata({
   path: "/",
 })
 
-const GALLERY_IDS = ["demo-02", "demo-12", "demo-11", "demo-18"] as const
+const SHEET_IDS = [
+  "demo-19",
+  "demo-05",
+  "demo-21",
+  "demo-08",
+  "demo-12",
+  "demo-02",
+] as const
 
 export default function Home() {
-  const gallery = GALLERY_IDS.map((id) => photoById(id)).filter(
+  const hero = photoById("demo-04")
+  const sheet = SHEET_IDS.map((id) => photoById(id)).filter(
     (photo): photo is NonNullable<typeof photo> => Boolean(photo),
   )
+  const arenaPhoto = photoById("demo-06")
+  const flyerPhoto = photoById("demo-07")
 
   return (
     <main id="main" className="home-main">
       <section className="opening" aria-labelledby="home-heading">
         <div className="opening-copy">
-          <h1 id="home-heading">Blindspot</h1>
+          <h1 id="home-heading">Animals stay unseen</h1>
           <p className="opening-lead">
-            Adoptable animals get scrolled past when dark photos and thin
-            descriptions hide them. Work on a listing in the browser, or prepare
-            a lost-pet flyer from your own photo.
+            When a photograph is dark and a description is thin, an adoptable
+            animal gets scrolled past. Blindspot is a browser demo: work on a
+            demonstration listing, or prepare a lost-pet flyer from your own
+            photo.
           </p>
           <div className="opening-actions">
             <Link className="button-link" href="/arena">
@@ -40,96 +51,91 @@ export default function Home() {
             description causes a faster adoption.
           </p>
         </div>
-        <figure className="opening-photo">
-          {/* Static export serves these files directly. The default Next.js image loader is unavailable. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={withBasePath("/photos/demo-03.jpg")}
-            alt="Demonstration photograph of an Abyssinian cat from the Oxford-IIIT Pet Dataset."
-            width={600}
-            height={400}
-          />
-          <figcaption>
-            Demonstration photo from the Oxford-IIIT Pet Dataset (CC BY-SA 4.0).
-          </figcaption>
-        </figure>
+        {hero ? (
+          <figure className="opening-photo">
+            {/* Static export serves these files directly. The default Next.js image loader is unavailable. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={withBasePath(`/photos/${hero.file}`)}
+              alt={hero.alt}
+              width={hero.width}
+              height={hero.height}
+            />
+            <figcaption>
+              Demonstration photo from the Oxford-IIIT Pet Dataset (CC BY-SA
+              4.0).
+            </figcaption>
+          </figure>
+        ) : null}
       </section>
 
       <section className="disclosure-band" aria-label="Demo notices">
-        <div className="disclosure-grid">
-          <div>
-            <h2>On-device model</h2>
-            <p>
-              Vision scoring and bio checks run in this browser. Photos stay on
-              this device and never leave your computer.
-            </p>
-          </div>
-          <div>
-            <h2>Simulated payments</h2>
-            <p>
-              Checkout is simulated and asks for no card details. Sponsor names
-              shown in the outcome screen are fictional sponsors.
-            </p>
-          </div>
-          <div>
-            <h2>Synthetic records</h2>
-            <p>
-              Listings, user activity, and bot sessions in this demo are
-              synthetic. No PetFinder.my photos or texts are published here.
-            </p>
-          </div>
-        </div>
+        <p>
+          Vision scoring and bio checks run in this browser. Photos stay on this
+          device and never leave your computer. Checkout is simulated and asks
+          for no card details. Sponsor names on the outcome screen are fictional
+          sponsors. Listings, user activity, and bot sessions are synthetic. No
+          PetFinder.my photos or texts are published here.
+        </p>
       </section>
 
       <section className="paths" aria-labelledby="channels-heading">
         <h2 id="channels-heading">Two ways to take part</h2>
         <div className="paths-grid">
           <article className="path-item">
-            <figure className="path-media">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={withBasePath("/photos/demo-06.jpg")}
-                alt="Demonstration photograph of a cat from the Oxford-IIIT Pet Dataset."
-                width={500}
-                height={465}
-              />
-            </figure>
-            <h3>Listing Rescue Arena</h3>
-            <p>
-              Free and open to anyone who wants to help without donating. Pick a
-              demonstration profile ranked by observational Visibility Debt,
-              adjust the framing and lighting, and rewrite the bio against the
-              record.
-            </p>
-            <p className="path-action">
-              <Link className="button-link" href="/arena">
-                Enter the Arena
-              </Link>
-            </p>
+            {arenaPhoto ? (
+              <figure className="path-media">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={withBasePath(`/photos/${arenaPhoto.file}`)}
+                  alt={arenaPhoto.alt}
+                  width={arenaPhoto.width}
+                  height={arenaPhoto.height}
+                />
+              </figure>
+            ) : null}
+            <div className="path-copy">
+              <h3>Listing Rescue Arena</h3>
+              <p>
+                Free and open to anyone who wants to help without donating. Pick
+                a demonstration profile ranked by observational Visibility Debt,
+                adjust the framing and lighting, and rewrite the bio against the
+                record.
+              </p>
+              <p className="path-action">
+                <Link className="button-link" href="/arena">
+                  Enter the Arena
+                </Link>
+              </p>
+            </div>
           </article>
 
           <article className="path-item">
-            <figure className="path-media">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={withBasePath("/photos/demo-07.jpg")}
-                alt="Demonstration photograph of a dog sitting on grass from the Oxford-IIIT Pet Dataset."
-                width={500}
-                height={334}
-              />
-            </figure>
-            <h3>Flyer Optimizer</h3>
-            <p>
-              Built for someone who has lost a dog or a cat. Load a real photo
-              from your device, tune crop and exposure, score the notice text,
-              and download print-ready PNG and PDF flyers after a simulated 3
-              USD checkout.
-            </p>
-            <p className="path-action">
-              <Link className="button-secondary" href="/flyer">
-                Build a flyer
-              </Link>
-            </p>
+            {flyerPhoto ? (
+              <figure className="path-media">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={withBasePath(`/photos/${flyerPhoto.file}`)}
+                  alt={flyerPhoto.alt}
+                  width={flyerPhoto.width}
+                  height={flyerPhoto.height}
+                />
+              </figure>
+            ) : null}
+            <div className="path-copy">
+              <h3>Flyer Optimizer</h3>
+              <p>
+                Built for someone who has lost a dog or a cat. Load a real photo
+                from your device, tune crop and exposure, score the notice text,
+                and download print-ready PNG and PDF flyers after a simulated 3
+                USD checkout.
+              </p>
+              <p className="path-action">
+                <Link className="button-secondary" href="/flyer">
+                  Build a flyer
+                </Link>
+              </p>
+            </div>
           </article>
         </div>
       </section>
@@ -175,7 +181,7 @@ export default function Home() {
           <Link href="/arena">Browse all 24 listings</Link>
         </div>
         <div className="gallery-grid">
-          {gallery.map((photo) => (
+          {sheet.map((photo) => (
             <Link
               key={photo.demo_id}
               href={`/arena/mission/${photo.demo_id}`}
