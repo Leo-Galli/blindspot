@@ -447,6 +447,76 @@ main {
   outline-offset: 3px;
 }
 
+.flyer-optimizer > p,
+.flyer-form {
+  max-width: 68ch;
+}
+
+.flyer-form label {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0 0 1rem;
+  max-width: 40rem;
+}
+
+.flyer-form fieldset {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  margin: 0 0 1rem;
+  padding: 0.85rem 1rem 1rem;
+}
+
+.flyer-form fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  margin: 0 0 0.35rem;
+}
+
+.flyer-form input[type="text"],
+.flyer-form textarea,
+.flyer-form input[type="file"] {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--foreground);
+  font: inherit;
+}
+
+.flyer-form input[type="file"] {
+  min-height: 44px;
+}
+
+.flyer-form textarea {
+  min-height: 10rem;
+  resize: vertical;
+}
+
+.flyer-form input[type="radio"] {
+  width: 1.5rem;
+  height: 1.5rem;
+  accent-color: var(--accent);
+}
+
+.flyer-form input:focus-visible,
+.flyer-form textarea:focus-visible,
+.flyer-optimizer button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.flyer-preview {
+  display: block;
+  width: 100%;
+  max-width: 24rem;
+  height: auto;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  margin: 0 0 1rem;
+}
+
 
 @media (prefers-reduced-motion: reduce) {
   * {

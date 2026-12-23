@@ -1,20 +1,17 @@
 import { DemoNotices } from "@/components/demo-notices"
+import { FlyerOptimizer } from "@/components/flyer-optimizer"
 
 export default function FlyerPage() {
   return (
     <main id="main">
       <h1>Flyer Optimizer</h1>
       <p className="lede">
-        Channel B is a demonstration premium tool for a lost dog or cat. The
-        later price is 3 USD, charged only as a simulated checkout. The
-        simulation declares that 100 percent of that amount is intended for
-        PetFinder.my. No real charge is made.
+        For someone who has lost a dog or a cat. Optimize a real photograph and
+        a short notice in this browser, then download a flyer after a simulated
+        checkout.
       </p>
       <DemoNotices />
-      <p>
-        A photo chosen for this tool stays on this device. It is not uploaded.
-        This shell does not open the editor yet.
-      </p>
+      <FlyerOptimizer />
     </main>
   )
 }
