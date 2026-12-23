@@ -404,6 +404,50 @@ main {
   max-width: 68ch;
 }
 
+.mission-outcome > p,
+.checkout-form {
+  max-width: 68ch;
+}
+
+.share-card-preview {
+  display: block;
+  width: 100%;
+  max-width: 40rem;
+  height: auto;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  margin: 0 0 1rem;
+}
+
+.checkout-form fieldset {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  margin: 0 0 1rem;
+  padding: 0.85rem 1rem 1rem;
+}
+
+.checkout-form label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  margin: 0 0 0.35rem;
+}
+
+.checkout-form input[type="radio"] {
+  width: 1.5rem;
+  height: 1.5rem;
+  accent-color: var(--accent);
+}
+
+.checkout-form input[type="radio"]:focus-visible,
+.checkout-form button:focus-visible,
+.mission-outcome button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+
 @media (prefers-reduced-motion: reduce) {
   * {
     scroll-behavior: auto;

@@ -20,7 +20,7 @@ import {
   ternaryLabel,
 } from "@/lib/demo-catalog"
 import { checkBio, isBlankBio, isShortBio, type FactFields } from "@/lib/fact-checker"
-import { bioOpenedAt, markBioOpened, readPhotoMission } from "@/lib/mission-session"
+import { bioOpenedAt, markBioOpened, readPhotoMission, writeBioPass } from "@/lib/mission-session"
 
 type BioRescueProps = {
   demoId: string
@@ -170,6 +170,12 @@ export function BioRescue({ demoId, fields, profileTitle }: BioRescueProps) {
       setSubmitError("This session did not pass the abuse checks. The mission stays blocked.")
       return
     }
+    writeBioPass({
+      demoId,
+      passed: true,
+      passedAt: Date.now(),
+      bioScore: bioModel ? scoreBio(text, bioModel) : 0,
+    })
     setSubmitError("")
     setPassed(true)
   }
@@ -333,10 +339,17 @@ export function BioRescue({ demoId, fields, profileTitle }: BioRescueProps) {
         </ul>
       ) : null}
       {passed ? (
-        <p role="status">
-          Bio Rescue and the abuse checks passed. The bounty step is not open on
-          this page yet.
-        </p>
+        <div>
+          <p role="status">
+            Bio Rescue and the abuse checks passed. The verified mission can open
+            the simulated bounty step.
+          </p>
+          <p>
+            <Link className="button-link" href={`/arena/mission/${demoId}/outcome`}>
+              Continue to the bounty step
+            </Link>
+          </p>
+        </div>
       ) : null}
     </div>
   )

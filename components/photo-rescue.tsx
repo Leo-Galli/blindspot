@@ -210,6 +210,16 @@ export function PhotoRescue({ demoId, photoSrc, photoAlt, profileTitle }: PhotoR
     const previous = readSavedHashes()
     const duplicateHamming =
       previous.length === 0 ? 64 : Math.min(...previous.map((bits) => hammingBits(savedHash, bits)))
+    const originalCanvas = document.createElement("canvas")
+    originalCanvas.width = imageRef.current.naturalWidth
+    originalCanvas.height = imageRef.current.naturalHeight
+    const originalContext = originalCanvas.getContext("2d")
+    if (!originalContext) {
+      setSaved(false)
+      setSaveMessage("Canvas is not available in this browser.")
+      return
+    }
+    originalContext.drawImage(imageRef.current, 0, 0)
     writePhotoMission({
       demoId,
       saved: true,
@@ -217,6 +227,8 @@ export function PhotoRescue({ demoId, photoSrc, photoAlt, profileTitle }: PhotoR
       duplicateHamming,
       savedHash,
       savedAt: Date.now(),
+      beforeJpeg: originalCanvas.toDataURL("image/jpeg", 0.82),
+      afterJpeg: edited.toDataURL("image/jpeg", 0.82),
     })
     rememberSavedHash(savedHash)
     setSaved(true)
