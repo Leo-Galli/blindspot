@@ -71,6 +71,16 @@ for (const route of routes) {
         expect(axe.violations, JSON.stringify(axe.violations, null, 2)).toEqual([])
         expect(errors, errors.join("\n")).toEqual([])
 
+        await page.evaluate(async () => {
+          const step = Math.max(window.innerHeight, 1)
+          for (let y = 0; y < document.body.scrollHeight; y += step) {
+            window.scrollTo(0, y)
+            await new Promise((resolve) => window.setTimeout(resolve, 80))
+          }
+          window.scrollTo(0, 0)
+        })
+        await page.waitForTimeout(800)
+
         const slug = route === "/" ? "home" : route.replaceAll("/", "")
         await page.screenshot({
           path: path.join(
