@@ -12,12 +12,34 @@ import {
   rankedProfiles,
 } from "@/lib/demo-catalog"
 import { withBasePath } from "@/lib/base-path"
+import { buildPageMetadata } from "@/lib/site"
 
 export function generateStaticParams() {
   return rankedProfiles().map((profile) => ({ id: profile.demo_id }))
 }
 
 export const dynamicParams = false
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>
+}) {
+  const { id } = await params
+  const profile = profileById(id)
+  if (!profile) {
+    return buildPageMetadata({
+      title: "Photo Rescue",
+      description: "On-device Photo Rescue mission in the Blindspot Arena.",
+      path: `/arena/mission/${id}`,
+    })
+  }
+  return buildPageMetadata({
+    title: `Photo Rescue: ${profileTitle(profile)}`,
+    description: `Crop and adjust the demonstration photograph for ${profileTitle(profile)} with on-device ONNX scoring and perceptual hash protection.`,
+    path: `/arena/mission/${profile.demo_id}`,
+  })
+}
 
 export default async function MissionPage({
   params,
@@ -33,13 +55,20 @@ export default async function MissionPage({
 
   return (
     <main id="main">
-      <p>
+      <p className="back-link">
         <Link href="/arena">Back to the Arena</Link>
       </p>
-      <h1>Photo Rescue</h1>
-      <p className="lede">{profileTitle(profile)}</p>
+      <ol className="mission-steps" aria-label="Mission steps">
+        <li aria-current="step">1. Photo Rescue</li>
+        <li>2. Bio Rescue</li>
+        <li>3. Outcome</li>
+      </ol>
+      <div className="page-header">
+        <h1>Photo Rescue</h1>
+        <p className="lede">{profileTitle(profile)}</p>
+      </div>
       <DemoNotices />
-      <aside className="notice" aria-labelledby="mission-debt-heading">
+      <aside className="notice notice-accent" aria-labelledby="mission-debt-heading">
         <h2 id="mission-debt-heading">Visibility Debt</h2>
         <p>Visibility Debt {formatDebt(profile.visibility_debt)}.</p>
         <p>{OBSERVATIONAL_NOTE}</p>

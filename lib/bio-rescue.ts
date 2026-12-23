@@ -67,7 +67,9 @@ export function scoreBio(text: string, payload: BioRescueModel) {
   return score
 }
 
-export const BIO_MODEL_URL = "/blindspot/models/bio_rescue.json"
+const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/+$/, "")
+
+export const BIO_MODEL_URL = `${BASE_PATH}/models/bio_rescue.json`
 
 let bioModelPromise: Promise<BioRescueModel> | null = null
 

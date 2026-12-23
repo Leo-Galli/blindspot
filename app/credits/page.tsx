@@ -1,14 +1,25 @@
 import catalog from "@/public/photos/catalog.json"
 import { withBasePath } from "@/lib/base-path"
+import { buildPageMetadata } from "@/lib/site"
+
+export const metadata = buildPageMetadata({
+  title: "Credits and Licenses",
+  description:
+    "Attribution and licensing for Oxford-IIIT Pet Dataset photographs (CC BY-SA 4.0), self-hosted fonts, MIT code, and CC BY 4.0 documentation.",
+  path: "/credits",
+})
 
 export default function CreditsPage() {
   return (
     <main id="main">
-      <h1>Credits</h1>
-      <p className="lede">
-        Public pages in this demo do not use PetFinder.my photos or listing
-        text. Competition data stay inside the Kaggle notebook.
-      </p>
+      <div className="page-header">
+        <p className="eyebrow">Attribution and licenses</p>
+        <h1>Credits</h1>
+        <p className="lede">
+          Public pages in this demo do not use PetFinder.my photos or listing
+          text. Competition data stay inside the Kaggle notebook.
+        </p>
+      </div>
       <section aria-labelledby="photos-heading">
         <h2 id="photos-heading">Photographs</h2>
         <p>

@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "out")
 const port = Number(process.env.PORT || 4173)
-const basePath = "/blindspot"
+const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/+$/, "")
 
 const types = {
   ".css": "text/css; charset=utf-8",
@@ -27,6 +27,9 @@ const types = {
 
 function stripBasePath(urlPath) {
   const decoded = decodeURIComponent((urlPath || "/").split("?")[0])
+  if (!basePath) {
+    return { pathname: decoded || "/" }
+  }
   if (decoded === basePath) {
     return { redirect: `${basePath}/` }
   }

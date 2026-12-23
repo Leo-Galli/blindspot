@@ -3,6 +3,7 @@ import type { ReactNode } from "react"
 import localFont from "next/font/local"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
+import { OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site"
 import { themeInitScript } from "@/lib/theme"
 import "./globals.css"
 
@@ -21,9 +22,33 @@ const sourceSerif = localFont({
 })
 
 export const metadata: Metadata = {
-  title: "Blindspot",
-  description:
-    "Listing Rescue Arena and Lost-Pet Visibility Engine. A static demo with simulated payments.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_NAME,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    url: `${SITE_URL}/`,
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    images: [OG_IMAGE.url],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {

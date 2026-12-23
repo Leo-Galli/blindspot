@@ -43,7 +43,9 @@ export type AbuseDecision = {
   probability: number
 }
 
-export const ANTI_BOT_MODEL_URL = "/blindspot/models/anti_bot.json"
+const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/+$/, "")
+
+export const ANTI_BOT_MODEL_URL = `${BASE_PATH}/models/anti_bot.json`
 
 export const SIGNAL_MESSAGES: Record<AbuseSignal, string> = {
   timing: "The timing of edits and typing is not consistent with a human rewrite.",

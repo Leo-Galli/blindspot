@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test"
 
 const localOrigin = "http://127.0.0.1:4173"
+const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/+$/, "")
 const baseURL = process.env.PLAYWRIGHT_BASE_URL || localOrigin
 const usingRemoteDemo = Boolean(process.env.PLAYWRIGHT_BASE_URL)
 
@@ -27,7 +28,7 @@ export default defineConfig({
     ? undefined
     : {
         command: "node scripts/serve-static.mjs",
-        url: `${localOrigin}/blindspot/`,
+        url: `${localOrigin}${basePath}/`,
         reuseExistingServer: !process.env.CI,
         timeout: 120000,
       },

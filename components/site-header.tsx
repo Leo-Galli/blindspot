@@ -26,7 +26,17 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="site-header-inner">
         <Link href="/" className="brand">
-          Blindspot
+          <svg
+            aria-hidden="true"
+            width="24"
+            height="24"
+            viewBox="0 0 32 32"
+            className="brand-mark"
+          >
+            <rect width="32" height="32" rx="6" fill="currentColor" />
+            <circle cx="16" cy="16" r="7" className="brand-dot" />
+          </svg>
+          <span>Blindspot</span>
         </Link>
         <nav aria-label="Primary">
           <ul className="nav-list">
