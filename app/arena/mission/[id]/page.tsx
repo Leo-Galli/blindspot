@@ -48,6 +48,7 @@ export default async function MissionPage({
         Photograph license: CC BY-SA 4.0. See the <Link href="/credits">credits</Link> page.
       </p>
       <PhotoRescue
+        demoId={profile.demo_id}
         photoSrc={`/photos/${photo.file}`}
         photoAlt={photo.alt}
         profileTitle={profileTitle(profile)}

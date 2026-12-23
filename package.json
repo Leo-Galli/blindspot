@@ -9,7 +9,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "serve": "node scripts/serve-static.mjs",
-    "test": "node --experimental-strip-types --test tests/smoke.test.mjs tests/visibility-debt-artifacts.test.mjs tests/vision-artifacts.test.mjs tests/bio-rescue-artifacts.test.mjs tests/anti-bot-artifacts.test.mjs tests/phash.test.mjs",
+    "test": "node --experimental-strip-types --test tests/smoke.test.mjs tests/visibility-debt-artifacts.test.mjs tests/vision-artifacts.test.mjs tests/bio-rescue-artifacts.test.mjs tests/anti-bot-artifacts.test.mjs tests/phash.test.mjs tests/bio-runtime.test.mjs tests/anti-bot-runtime.test.mjs",
     "test:e2e": "playwright test"
   },
   "dependencies": {

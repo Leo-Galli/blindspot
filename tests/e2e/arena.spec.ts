@@ -143,4 +143,5 @@ test("a cropped photo can be saved on the device", async ({ page }) => {
   await page.locator("#crop-width").fill("70")
   await page.getByRole("button", { name: "Save rescued photo" }).click()
   await expect(page.getByRole("status")).toContainText("Photo Rescue saved on this device")
+  await expect(page.getByRole("link", { name: "Continue to Bio Rescue" })).toBeVisible()
 })

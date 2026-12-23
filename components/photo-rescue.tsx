@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 import {
   DEFAULT_CROP,
@@ -10,10 +11,12 @@ import {
   type CropBox,
   type PhotoAdjustments,
 } from "@/lib/photo-edit"
-import { isUnchangedPhoto } from "@/lib/phash"
+import { readSavedHashes, rememberSavedHash, writePhotoMission } from "@/lib/mission-session"
+import { hammingBits, isUnchangedPhoto, phashBits } from "@/lib/phash"
 import { FLAG_NAMES, loadVisionSession, scorePhoto, type VisionScores } from "@/lib/vision-model"
 
 type PhotoRescueProps = {
+  demoId: string
   photoSrc: string
   photoAlt: string
   profileTitle: string
@@ -48,7 +51,7 @@ function drawPreview(canvas: HTMLCanvasElement, edited: HTMLCanvasElement) {
   }
 }
 
-export function PhotoRescue({ photoSrc, photoAlt, profileTitle }: PhotoRescueProps) {
+export function PhotoRescue({ demoId, photoSrc, photoAlt, profileTitle }: PhotoRescueProps) {
   const previewRef = useRef<HTMLCanvasElement>(null)
   const imageRef = useRef<HTMLImageElement | null>(null)
   const originalRasterRef = useRef<ImageData | null>(null)
@@ -202,6 +205,20 @@ export function PhotoRescue({ photoSrc, photoAlt, profileTitle }: PhotoRescuePro
       setSaveMessage("This photo is unchanged. Crop it or adjust brightness or contrast before saving.")
       return
     }
+    const originalHash = phashBits(originalRasterRef.current)
+    const savedHash = phashBits(editedRaster)
+    const previous = readSavedHashes()
+    const duplicateHamming =
+      previous.length === 0 ? 64 : Math.min(...previous.map((bits) => hammingBits(savedHash, bits)))
+    writePhotoMission({
+      demoId,
+      saved: true,
+      phashHamming: hammingBits(originalHash, savedHash),
+      duplicateHamming,
+      savedHash,
+      savedAt: Date.now(),
+    })
+    rememberSavedHash(savedHash)
     setSaved(true)
     setSaveMessage("Photo Rescue saved on this device. The photograph was not uploaded.")
   }
@@ -346,8 +363,9 @@ export function PhotoRescue({ photoSrc, photoAlt, profileTitle }: PhotoRescuePro
       ) : null}
       {saved ? (
         <p>
-          Bio Rescue is the next step of this mission. That step is not open on
-          this page yet.
+          <Link className="button-link" href={`/arena/mission/${demoId}/bio`}>
+            Continue to Bio Rescue
+          </Link>
         </p>
       ) : null}
 

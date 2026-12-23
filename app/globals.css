@@ -351,6 +351,59 @@ main {
   }
 }
 
+.fact-list {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0 0 1.25rem;
+  max-width: 32rem;
+}
+
+.fact-list div {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: 0.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.55rem 0.75rem;
+}
+
+.fact-list dt {
+  font-weight: 650;
+}
+
+.fact-list dd {
+  margin: 0;
+}
+
+.bio-form label {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0 0 1rem;
+  max-width: 40rem;
+}
+
+.bio-form textarea {
+  width: 100%;
+  min-height: 12rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--foreground);
+  font: inherit;
+  resize: vertical;
+}
+
+.bio-form textarea:focus-visible,
+.bio-form button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.bio-rescue > p,
+.bio-form {
+  max-width: 68ch;
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     scroll-behavior: auto;

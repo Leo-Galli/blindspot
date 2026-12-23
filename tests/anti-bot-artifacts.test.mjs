@@ -2,6 +2,7 @@ import assert from "node:assert/strict"
 import { createHash } from "node:crypto"
 import { readFileSync } from "node:fs"
 import test from "node:test"
+import { scoreAbuse } from "../lib/anti-bot.ts"
 
 const antiRoot = "artifacts/anti-bot"
 const econRoot = "artifacts/economics"
@@ -16,17 +17,6 @@ function resolveAntiPath(name) {
     return `${models}/${name}`
   }
   return `${antiRoot}/${name}`
-}
-
-function scoreAbuse(features, payload) {
-  let logit = payload.intercept
-  for (let i = 0; i < payload.features.length; i += 1) {
-    const name = payload.features[i]
-    const scale = payload.scale[i] === 0 ? 1 : payload.scale[i]
-    const z = (features[name] - payload.mean[i]) / scale
-    logit += payload.coef[i] * z
-  }
-  return 1 / (1 + Math.exp(-logit))
 }
 
 test("anti-bot and economics artefacts match the notebook manifests", () => {

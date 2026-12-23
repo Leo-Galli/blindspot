@@ -19,6 +19,7 @@ test("static shell routes and self-hosted fonts are present", () => {
     "app/page.tsx",
     "app/arena/page.tsx",
     "app/arena/mission/[id]/page.tsx",
+    "app/arena/mission/[id]/bio/page.tsx",
     "app/flyer/page.tsx",
     "app/credits/page.tsx",
     "app/privacy/page.tsx",
