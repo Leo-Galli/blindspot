@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { withBasePath } from "@/lib/base-path"
+import { photoById } from "@/lib/demo-catalog"
 import { buildPageMetadata } from "@/lib/site"
 
 export const metadata = buildPageMetadata({
@@ -9,34 +10,13 @@ export const metadata = buildPageMetadata({
   path: "/",
 })
 
-const GALLERY_PHOTOS = [
-  {
-    id: "demo-02",
-    file: "demo-02.jpg",
-    alt: "Demonstration photograph of a small brown dog outdoors from the Oxford-IIIT Pet Dataset.",
-    label: "Dog demo-02",
-  },
-  {
-    id: "demo-12",
-    file: "demo-12.jpg",
-    alt: "Demonstration photograph of an orange cat resting indoors from the Oxford-IIIT Pet Dataset.",
-    label: "Cat demo-12",
-  },
-  {
-    id: "demo-11",
-    file: "demo-11.jpg",
-    alt: "Demonstration photograph of a brown and white dog near water from the Oxford-IIIT Pet Dataset.",
-    label: "Dog demo-11",
-  },
-  {
-    id: "demo-18",
-    file: "demo-18.jpg",
-    alt: "Demonstration photograph of a short-haired cat looking at the camera from the Oxford-IIIT Pet Dataset.",
-    label: "Cat demo-18",
-  },
-] as const
+const GALLERY_IDS = ["demo-02", "demo-12", "demo-11", "demo-18"] as const
 
 export default function Home() {
+  const gallery = GALLERY_IDS.map((id) => photoById(id)).filter(
+    (photo): photo is NonNullable<typeof photo> => Boolean(photo),
+  )
+
   return (
     <main id="main" className="home-main">
       <section className="opening" aria-labelledby="home-heading">
@@ -158,7 +138,8 @@ export default function Home() {
         <h2 id="how-heading">Inside a two-minute rescue</h2>
         <ol className="how-list">
           <li>
-            <h3>Photo Rescue</h3>
+            <span className="how-step">Photo Rescue</span>
+            <h3>Frame the photograph</h3>
             <p>
               Crop with a rule-of-thirds grid, brightness, and contrast on a
               local canvas. A compact ONNX model scores Pawpularity and 12
@@ -167,7 +148,8 @@ export default function Home() {
             </p>
           </li>
           <li>
-            <h3>Bio Rescue</h3>
+            <span className="how-step">Bio Rescue</span>
+            <h3>Rewrite against the record</h3>
             <p>
               Rewrite the description in plain facts. A deterministic
               fact-checker flags contradictions against vaccination, health,
@@ -176,7 +158,8 @@ export default function Home() {
             </p>
           </li>
           <li>
-            <h3>Simulated outcome</h3>
+            <span className="how-step">Simulated outcome</span>
+            <h3>Route a demonstration bounty</h3>
             <p>
               A verified upgrade unlocks a simulated micro-bounty routed to open
               documented needs, plus a before-and-after card rendered directly
@@ -192,20 +175,22 @@ export default function Home() {
           <Link href="/arena">Browse all 24 listings</Link>
         </div>
         <div className="gallery-grid">
-          {GALLERY_PHOTOS.map((photo) => (
+          {gallery.map((photo) => (
             <Link
-              key={photo.id}
-              href={`/arena/mission/${photo.id}`}
+              key={photo.demo_id}
+              href={`/arena/mission/${photo.demo_id}`}
               className="gallery-item"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={withBasePath(`/photos/${photo.file}`)}
                 alt={photo.alt}
-                width={500}
-                height={334}
+                width={photo.width}
+                height={photo.height}
               />
-              <span>{photo.label}</span>
+              <span>
+                {photo.species === "cat" ? "Cat" : "Dog"} {photo.demo_id}
+              </span>
             </Link>
           ))}
         </div>

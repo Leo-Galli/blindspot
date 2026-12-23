@@ -237,186 +237,192 @@ export function PhotoRescue({ demoId, photoSrc, photoAlt, profileTitle }: PhotoR
 
   return (
     <div className="photo-rescue">
-      <p>
+      <p className="tool-note">
         Photo Rescue uses a real photograph. The tools only crop, and change
         brightness and contrast. They do not generate a new animal or replace
-        the subject.
+        the subject. The photograph stays on this device. It is not sent to a
+        server.
       </p>
-      <p>The photograph stays on this device. It is not sent to a server.</p>
 
       {photoError ? <p role="alert">{photoError}</p> : null}
 
-      <div className="photo-stage">
-        <canvas
-          ref={previewRef}
-          className="photo-canvas"
-          role="img"
-          aria-label={`Crop preview for ${profileTitle}. ${photoAlt} A 3 by 3 grid marks the rule of thirds.`}
-        />
-      </div>
-      <p className="photo-help">
-        The grid is a guide for the rule of thirds. You can confirm the crop
-        after you see this preview.
-      </p>
-
-      <form
-        className="photo-controls"
-        onSubmit={(event) => {
-          event.preventDefault()
-          handleSave()
-        }}
-      >
-        <fieldset>
-          <legend>Crop</legend>
-          <label htmlFor="crop-left">
-            Crop left
-            <input
-              id="crop-left"
-              type="range"
-              min={0}
-              max={60}
-              step={1}
-              value={crop.left}
-              onChange={(event) => handleCropChange("left", Number(event.target.value))}
+      <div className="workbench">
+        <div className="workbench-stage">
+          <div className="photo-stage">
+            <canvas
+              ref={previewRef}
+              className="photo-canvas"
+              role="img"
+              aria-label={`Crop preview for ${profileTitle}. ${photoAlt} A 3 by 3 grid marks the rule of thirds.`}
             />
-            <span>{crop.left}%</span>
-          </label>
-          <label htmlFor="crop-top">
-            Crop top
-            <input
-              id="crop-top"
-              type="range"
-              min={0}
-              max={60}
-              step={1}
-              value={crop.top}
-              onChange={(event) => handleCropChange("top", Number(event.target.value))}
-            />
-            <span>{crop.top}%</span>
-          </label>
-          <label htmlFor="crop-width">
-            Crop width
-            <input
-              id="crop-width"
-              type="range"
-              min={40}
-              max={100}
-              step={1}
-              value={crop.width}
-              onChange={(event) => handleCropChange("width", Number(event.target.value))}
-            />
-            <span>{crop.width}%</span>
-          </label>
-          <label htmlFor="crop-height">
-            Crop height
-            <input
-              id="crop-height"
-              type="range"
-              min={40}
-              max={100}
-              step={1}
-              value={crop.height}
-              onChange={(event) => handleCropChange("height", Number(event.target.value))}
-            />
-            <span>{crop.height}%</span>
-          </label>
-        </fieldset>
-
-        <fieldset>
-          <legend>Tone</legend>
-          <label htmlFor="brightness">
-            Brightness
-            <input
-              id="brightness"
-              type="range"
-              min={-40}
-              max={40}
-              step={1}
-              value={brightness}
-              onChange={(event) => {
-                setSaved(false)
-                setSaveMessage("")
-                setBrightness(Number(event.target.value))
-              }}
-            />
-            <span>{brightness}</span>
-          </label>
-          <label htmlFor="contrast">
-            Contrast
-            <input
-              id="contrast"
-              type="range"
-              min={0.6}
-              max={1.6}
-              step={0.05}
-              value={contrast}
-              onChange={(event) => {
-                setSaved(false)
-                setSaveMessage("")
-                setContrast(Number(event.target.value))
-              }}
-            />
-            <span>{contrast.toFixed(2)}</span>
-          </label>
-        </fieldset>
-
-        <div className="photo-actions">
-          <button className="button-link" type="button" onClick={handleReset}>
-            Reset photo
-          </button>
-          <button className="button-link" type="submit">
-            Save rescued photo
-          </button>
+          </div>
+          <p className="photo-help">
+            The grid is a guide for the rule of thirds. You can confirm the crop
+            after you see this preview.
+          </p>
+          <section className="score-panel" aria-labelledby="score-heading" aria-live="polite">
+            <h2 id="score-heading">Photo scores</h2>
+            {modelState === "loading" ? (
+              <p role="status">Loading the photo model. Scores will appear when it is ready.</p>
+            ) : null}
+            {modelState === "error" ? (
+              <div>
+                <p role="alert">{modelError}</p>
+                <button className="button-link" type="button" onClick={handleRetryModel}>
+                  Retry model load
+                </button>
+              </div>
+            ) : null}
+            {scoreError ? <p role="alert">{scoreError}</p> : null}
+            {modelState === "ready" && !scores && !scoreError ? (
+              <p role="status">Scoring the current crop.</p>
+            ) : null}
+            {scores ? (
+              <div data-photo-scores="ready">
+                <p className="score-readout">
+                  Pawpularity:{" "}
+                  <strong data-pawpularity={scores.pawpularity.toFixed(2)}>
+                    {scores.pawpularity.toFixed(2)}
+                  </strong>
+                </p>
+                <p>
+                  Browser inference time for this score: {scores.latencyMs.toFixed(1)} ms.
+                  This is a local measurement, not a published model metric.
+                </p>
+                <ul className="flag-list">
+                  {FLAG_LABELS.map((name) => (
+                    <li key={name}>
+                      {name}: {(scores.flags[name] * 100).toFixed(1)}%
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+          </section>
         </div>
-      </form>
 
-      {saveMessage ? (
-        <p role={saved ? "status" : "alert"}>{saveMessage}</p>
-      ) : null}
-      {saved ? (
-        <p>
-          <Link className="button-link" href={`/arena/mission/${demoId}/bio`}>
-            Continue to Bio Rescue
-          </Link>
-        </p>
-      ) : null}
+        <form
+          className="photo-controls control-panel"
+          onSubmit={(event) => {
+            event.preventDefault()
+            handleSave()
+          }}
+        >
+          <fieldset>
+            <legend>Crop</legend>
+            <label htmlFor="crop-left">
+              Crop left
+              <span>{crop.left}%</span>
+              <input
+                id="crop-left"
+                type="range"
+                min={0}
+                max={60}
+                step={1}
+                value={crop.left}
+                onChange={(event) => handleCropChange("left", Number(event.target.value))}
+              />
+            </label>
+            <label htmlFor="crop-top">
+              Crop top
+              <span>{crop.top}%</span>
+              <input
+                id="crop-top"
+                type="range"
+                min={0}
+                max={60}
+                step={1}
+                value={crop.top}
+                onChange={(event) => handleCropChange("top", Number(event.target.value))}
+              />
+            </label>
+            <label htmlFor="crop-width">
+              Crop width
+              <span>{crop.width}%</span>
+              <input
+                id="crop-width"
+                type="range"
+                min={40}
+                max={100}
+                step={1}
+                value={crop.width}
+                onChange={(event) => handleCropChange("width", Number(event.target.value))}
+              />
+            </label>
+            <label htmlFor="crop-height">
+              Crop height
+              <span>{crop.height}%</span>
+              <input
+                id="crop-height"
+                type="range"
+                min={40}
+                max={100}
+                step={1}
+                value={crop.height}
+                onChange={(event) => handleCropChange("height", Number(event.target.value))}
+              />
+            </label>
+          </fieldset>
 
-      <section aria-labelledby="score-heading" aria-live="polite">
-        <h2 id="score-heading">Photo scores</h2>
-        {modelState === "loading" ? (
-          <p role="status">Loading the photo model. Scores will appear when it is ready.</p>
-        ) : null}
-        {modelState === "error" ? (
-          <div>
-            <p role="alert">{modelError}</p>
-            <button className="button-link" type="button" onClick={handleRetryModel}>
-              Retry model load
+          <fieldset>
+            <legend>Tone</legend>
+            <label htmlFor="brightness">
+              Brightness
+              <span>{brightness}</span>
+              <input
+                id="brightness"
+                type="range"
+                min={-40}
+                max={40}
+                step={1}
+                value={brightness}
+                onChange={(event) => {
+                  setSaved(false)
+                  setSaveMessage("")
+                  setBrightness(Number(event.target.value))
+                }}
+              />
+            </label>
+            <label htmlFor="contrast">
+              Contrast
+              <span>{contrast.toFixed(2)}</span>
+              <input
+                id="contrast"
+                type="range"
+                min={0.6}
+                max={1.6}
+                step={0.05}
+                value={contrast}
+                onChange={(event) => {
+                  setSaved(false)
+                  setSaveMessage("")
+                  setContrast(Number(event.target.value))
+                }}
+              />
+            </label>
+          </fieldset>
+
+          <div className="photo-actions">
+            <button className="button-secondary" type="button" onClick={handleReset}>
+              Reset photo
+            </button>
+            <button className="button-link" type="submit">
+              Save rescued photo
             </button>
           </div>
-        ) : null}
-        {scoreError ? <p role="alert">{scoreError}</p> : null}
-        {modelState === "ready" && !scores && !scoreError ? (
-          <p role="status">Scoring the current crop.</p>
-        ) : null}
-        {scores ? (
-          <div data-photo-scores="ready">
+
+          {saveMessage ? (
+            <p role={saved ? "status" : "alert"}>{saveMessage}</p>
+          ) : null}
+          {saved ? (
             <p>
-              Pawpularity: <strong data-pawpularity={scores.pawpularity.toFixed(2)}>{scores.pawpularity.toFixed(2)}</strong>
+              <Link className="button-link" href={`/arena/mission/${demoId}/bio`}>
+                Continue to Bio Rescue
+              </Link>
             </p>
-            <p>
-              Browser inference time for this score: {scores.latencyMs.toFixed(1)} ms.
-              This is a local measurement, not a published model metric.
-            </p>
-            <ul className="flag-list">
-              {FLAG_LABELS.map((name) => (
-                <li key={name}>
-                  {name}: {(scores.flags[name] * 100).toFixed(1)}%
-                </li>
-              ))}
-            </ul>
-          </div>
-        ) : null}
-      </section>
+          ) : null}
+        </form>
+      </div>
     </div>
   )
 }

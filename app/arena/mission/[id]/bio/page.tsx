@@ -53,7 +53,7 @@ export default async function BioRescuePage({
   }
 
   return (
-    <main id="main">
+    <main id="main" className="wide-main">
       <p className="back-link">
         <Link href={`/arena/mission/${profile.demo_id}`}>Back to Photo Rescue</Link>
       </p>
@@ -66,12 +66,14 @@ export default async function BioRescuePage({
         <h1>Bio Rescue</h1>
         <p className="lede">{profileTitle(profile)}</p>
       </div>
-      <DemoNotices />
-      <aside className="observational-band" aria-labelledby="bio-debt-heading">
-        <h2 id="bio-debt-heading">Visibility Debt</h2>
-        <p>Visibility Debt {formatDebt(profile.visibility_debt)}.</p>
-        <p>{OBSERVATIONAL_NOTE}</p>
-      </aside>
+      <div className="mission-brief">
+        <DemoNotices />
+        <aside className="observational-band" aria-labelledby="bio-debt-heading">
+          <h2 id="bio-debt-heading">Visibility Debt</h2>
+          <p>Visibility Debt {formatDebt(profile.visibility_debt)}.</p>
+          <p>{OBSERVATIONAL_NOTE}</p>
+        </aside>
+      </div>
       <BioRescue
         demoId={profile.demo_id}
         fields={demoFactFields(profile)}

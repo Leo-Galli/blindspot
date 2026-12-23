@@ -217,7 +217,8 @@ export function MissionOutcome({
         label, not a measured fundraising result.
       </p>
 
-      <section aria-labelledby="bounty-heading">
+      <div className="workbench">
+      <section className="outcome-panel" aria-labelledby="bounty-heading">
         <h2 id="bounty-heading">Simulated bounty</h2>
         <p>
           Sponsor: {sponsor.name}. Label: <strong>fictional sponsor</strong>.
@@ -242,7 +243,7 @@ export function MissionOutcome({
         </p>
       </section>
 
-      <section aria-labelledby="needs-heading">
+      <section className="outcome-panel" aria-labelledby="needs-heading">
         <h2 id="needs-heading">Need routing</h2>
         <p>{needs.summary}</p>
         {needs.openNeeds.length > 0 ? (
@@ -262,6 +263,7 @@ export function MissionOutcome({
           </ul>
         ) : null}
       </section>
+      </div>
 
       <section aria-labelledby="card-heading">
         <h2 id="card-heading">Before and after card</h2>
@@ -294,7 +296,7 @@ export function MissionOutcome({
         {downloadError ? <p role="alert">{downloadError}</p> : null}
       </section>
 
-      <section aria-labelledby="checkout-heading">
+      <section className="outcome-panel" aria-labelledby="checkout-heading">
         <h2 id="checkout-heading">Simulated checkout</h2>
         <p>
           This checkout is <strong>simulated</strong>. It does not ask for a

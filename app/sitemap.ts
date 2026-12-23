@@ -13,10 +13,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/privacy/", priority: 0.5 },
   ]
 
-  const missionRoutes = rankedProfiles().map((profile) => ({
-    path: `/arena/mission/${profile.demo_id}/`,
-    priority: 0.6,
-  }))
+  const missionRoutes = rankedProfiles().flatMap((profile) => [
+    { path: `/arena/mission/${profile.demo_id}/`, priority: 0.6 },
+    { path: `/arena/mission/${profile.demo_id}/bio/`, priority: 0.5 },
+    { path: `/arena/mission/${profile.demo_id}/outcome/`, priority: 0.5 },
+  ])
 
   return [...staticRoutes, ...missionRoutes].map((route) => ({
     url: `${SITE_URL}${route.path}`,

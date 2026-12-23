@@ -54,7 +54,7 @@ export default async function OutcomePage({
   }
 
   return (
-    <main id="main">
+    <main id="main" className="wide-main">
       <p className="back-link">
         <Link href={`/arena/mission/${profile.demo_id}/bio`}>Back to Bio Rescue</Link>
       </p>
@@ -67,12 +67,14 @@ export default async function OutcomePage({
         <h1>Mission outcome</h1>
         <p className="lede">{profileTitle(profile)}</p>
       </div>
-      <DemoNotices />
-      <aside className="observational-band" aria-labelledby="outcome-debt-heading">
-        <h2 id="outcome-debt-heading">Visibility Debt</h2>
-        <p>Visibility Debt {formatDebt(profile.visibility_debt)}.</p>
-        <p>{OBSERVATIONAL_NOTE}</p>
-      </aside>
+      <div className="mission-brief">
+        <DemoNotices />
+        <aside className="observational-band" aria-labelledby="outcome-debt-heading">
+          <h2 id="outcome-debt-heading">Visibility Debt</h2>
+          <p>Visibility Debt {formatDebt(profile.visibility_debt)}.</p>
+          <p>{OBSERVATIONAL_NOTE}</p>
+        </aside>
+      </div>
       <MissionOutcome
         demoId={profile.demo_id}
         profileTitle={profileTitle(profile)}

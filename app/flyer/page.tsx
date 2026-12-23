@@ -11,7 +11,7 @@ export const metadata = buildPageMetadata({
 
 export default function FlyerPage() {
   return (
-    <main id="main">
+    <main id="main" className="wide-main">
       <div className="page-header">
         <h1>Flyer Optimizer</h1>
         <p className="lede">
@@ -20,7 +20,9 @@ export default function FlyerPage() {
           checkout.
         </p>
       </div>
-      <DemoNotices />
+      <div className="mission-brief">
+        <DemoNotices />
+      </div>
       <FlyerOptimizer />
     </main>
   )

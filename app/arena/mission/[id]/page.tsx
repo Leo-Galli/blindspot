@@ -54,7 +54,7 @@ export default async function MissionPage({
   }
 
   return (
-    <main id="main">
+    <main id="main" className="wide-main">
       <p className="back-link">
         <Link href="/arena">Back to the Arena</Link>
       </p>
@@ -67,16 +67,18 @@ export default async function MissionPage({
         <h1>Photo Rescue</h1>
         <p className="lede">{profileTitle(profile)}</p>
       </div>
-      <DemoNotices />
-      <aside className="observational-band" aria-labelledby="mission-debt-heading">
-        <h2 id="mission-debt-heading">Visibility Debt</h2>
-        <p>Visibility Debt {formatDebt(profile.visibility_debt)}.</p>
-        <p>{OBSERVATIONAL_NOTE}</p>
-      </aside>
-      <p>{PHOTO_LICENSE_NOTE}</p>
-      <p>
-        Photograph license: CC BY-SA 4.0. See the <Link href="/credits">credits</Link> page.
-      </p>
+      <div className="mission-brief">
+        <DemoNotices />
+        <aside className="observational-band" aria-labelledby="mission-debt-heading">
+          <h2 id="mission-debt-heading">Visibility Debt</h2>
+          <p>Visibility Debt {formatDebt(profile.visibility_debt)}.</p>
+          <p>{OBSERVATIONAL_NOTE}</p>
+        </aside>
+        <p className="license-line">
+          {PHOTO_LICENSE_NOTE} Photograph license: CC BY-SA 4.0. See the{" "}
+          <Link href="/credits">credits</Link> page.
+        </p>
+      </div>
       <PhotoRescue
         demoId={profile.demo_id}
         photoSrc={withBasePath(`/photos/${photo.file}`)}

@@ -22,7 +22,7 @@ export default function ArenaPage() {
   const profiles = rankedProfiles()
 
   return (
-    <main id="main">
+    <main id="main" className="wide-main">
       <div className="page-header">
         <h1>Listing Rescue Arena</h1>
         <p className="lede">
@@ -31,16 +31,18 @@ export default function ArenaPage() {
           descriptions.
         </p>
       </div>
-      <DemoNotices />
-      <aside className="observational-band" aria-labelledby="debt-heading">
-        <h2 id="debt-heading">Visibility Debt</h2>
-        <p>
-          VisibilityDebt = P(LongStay | real presentation) - P(LongStay |
-          reference presentation), with the same intrinsic traits. LongStay
-          means AdoptionSpeed = 4 in the historical table.
-        </p>
-        <p>{OBSERVATIONAL_NOTE}</p>
-      </aside>
+      <div className="mission-brief">
+        <DemoNotices />
+        <aside className="observational-band" aria-labelledby="debt-heading">
+          <h2 id="debt-heading">Visibility Debt</h2>
+          <p>
+            VisibilityDebt = P(LongStay | real presentation) - P(LongStay |
+            reference presentation), with the same intrinsic traits. LongStay
+            means AdoptionSpeed = 4 in the historical table.
+          </p>
+          <p>{OBSERVATIONAL_NOTE}</p>
+        </aside>
+      </div>
       <section aria-labelledby="list-heading">
         <div className="section-heading">
           <h2 id="list-heading">Demonstration list</h2>
@@ -57,20 +59,28 @@ export default function ArenaPage() {
               return (
                 <li key={profile.demo_id} className="arena-card">
                   {photo ? (
-                    // Static export serves these files directly. The default Next.js image loader is unavailable.
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={withBasePath(`/photos/${photo.file}`)}
-                      alt={photo.alt}
-                      width={photo.width}
-                      height={photo.height}
-                    />
+                    <Link
+                      className="arena-photo-link"
+                      href={`/arena/mission/${profile.demo_id}`}
+                    >
+                      {/* Static export serves these files directly. The default Next.js image loader is unavailable. */}
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={withBasePath(`/photos/${photo.file}`)}
+                        alt={photo.alt}
+                        width={photo.width}
+                        height={photo.height}
+                      />
+                    </Link>
                   ) : null}
                   <div className="arena-card-body">
                     <h3>{profileTitle(profile)}</h3>
                     <p className="arena-meta">
-                      Visibility Debt {formatDebt(profile.visibility_debt)}, age{" "}
-                      {profile.Age} months.
+                      <span className="arena-debt">
+                        Visibility Debt {formatDebt(profile.visibility_debt)}
+                      </span>
+                      {", "}
+                      age {profile.Age} months.
                     </p>
                     <p className="arena-action">
                       <Link

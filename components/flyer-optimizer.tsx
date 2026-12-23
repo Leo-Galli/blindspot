@@ -373,19 +373,15 @@ export function FlyerOptimizer() {
 
   return (
     <div className="flyer-optimizer">
-      <p>
+      <p className="tool-note">
         Channel B is a demonstration premium tool for a lost dog or cat. The
         price is {formatFlyerUsd(FLYER_PRICE_USD)}, charged only as a simulated
         checkout. The simulation declares that 100 percent of that amount is
-        intended for PetFinder.my. No real charge is made.
-      </p>
-      <p>
-        A photo chosen for this tool stays on this device. It is not uploaded.
-        Choose the photograph only after reading that note.
-      </p>
-      <p>
-        The tools only crop, and change brightness and contrast. They do not
-        generate a new animal or replace the subject.
+        intended for PetFinder.my. No real charge is made. A photo chosen for
+        this tool stays on this device. It is not uploaded. Choose the
+        photograph only after reading that note. The tools only crop, and change
+        brightness and contrast. They do not generate a new animal or replace
+        the subject.
       </p>
 
       {modelState === "loading" ? (
@@ -421,27 +417,59 @@ export function FlyerOptimizer() {
 
       {photoError ? <p role="alert">{photoError}</p> : null}
       {!photoReady && !photoError ? (
-        <p role="status">No photograph is selected yet. The flyer stays empty until you choose one.</p>
+        <p className="flyer-empty" role="status">
+          No photograph is selected yet. The flyer stays empty until you choose one.
+        </p>
       ) : null}
 
       {photoReady ? (
-        <>
-          <p>Selected photograph: {photoName}. It stays on this device.</p>
-          <div className="photo-stage">
-            <canvas
-              ref={previewRef}
-              className="photo-canvas"
-              role="img"
-              aria-label="Crop preview of the lost-pet photograph. A 3 by 3 grid marks the rule of thirds."
-            />
+        <div className="workbench">
+          <div className="workbench-stage">
+            <p>Selected photograph: {photoName}. It stays on this device.</p>
+            <div className="photo-stage">
+              <canvas
+                ref={previewRef}
+                className="photo-canvas"
+                role="img"
+                aria-label="Crop preview of the lost-pet photograph. A 3 by 3 grid marks the rule of thirds."
+              />
+            </div>
+            <p className="photo-help">
+              The grid is a guide for the rule of thirds. You can confirm the crop
+              after you see this preview.
+            </p>
+            <section className="score-panel" aria-labelledby="flyer-score-heading" aria-live="polite">
+              <h2 id="flyer-score-heading">Photo scores</h2>
+              {scoreError ? <p role="alert">{scoreError}</p> : null}
+              {modelState === "ready" && !scores && !scoreError ? (
+                <p role="status">Scoring the current crop.</p>
+              ) : null}
+              {scores ? (
+                <div data-photo-scores="ready">
+                  <p className="score-readout">
+                    Pawpularity:{" "}
+                    <strong data-pawpularity={scores.pawpularity.toFixed(2)}>
+                      {scores.pawpularity.toFixed(2)}
+                    </strong>
+                  </p>
+                  <p>
+                    Browser inference time for this score: {scores.latencyMs.toFixed(1)} ms.
+                    This is a local measurement, not a published model metric.
+                  </p>
+                  <ul className="flag-list">
+                    {FLAG_NAMES.map((name) => (
+                      <li key={name}>
+                        {name}: {(scores.flags[name] * 100).toFixed(1)}%
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+            </section>
           </div>
-          <p className="photo-help">
-            The grid is a guide for the rule of thirds. You can confirm the crop
-            after you see this preview.
-          </p>
 
           <form
-            className="photo-controls"
+            className="photo-controls control-panel"
             onSubmit={(event) => {
               event.preventDefault()
             }}
@@ -450,6 +478,7 @@ export function FlyerOptimizer() {
               <legend>Crop</legend>
               <label htmlFor="flyer-crop-left">
                 Crop left
+                <span>{crop.left}%</span>
                 <input
                   id="flyer-crop-left"
                   type="range"
@@ -459,10 +488,10 @@ export function FlyerOptimizer() {
                   value={crop.left}
                   onChange={(event) => handleCropChange("left", Number(event.target.value))}
                 />
-                <span>{crop.left}%</span>
               </label>
               <label htmlFor="flyer-crop-top">
                 Crop top
+                <span>{crop.top}%</span>
                 <input
                   id="flyer-crop-top"
                   type="range"
@@ -472,10 +501,10 @@ export function FlyerOptimizer() {
                   value={crop.top}
                   onChange={(event) => handleCropChange("top", Number(event.target.value))}
                 />
-                <span>{crop.top}%</span>
               </label>
               <label htmlFor="flyer-crop-width">
                 Crop width
+                <span>{crop.width}%</span>
                 <input
                   id="flyer-crop-width"
                   type="range"
@@ -485,10 +514,10 @@ export function FlyerOptimizer() {
                   value={crop.width}
                   onChange={(event) => handleCropChange("width", Number(event.target.value))}
                 />
-                <span>{crop.width}%</span>
               </label>
               <label htmlFor="flyer-crop-height">
                 Crop height
+                <span>{crop.height}%</span>
                 <input
                   id="flyer-crop-height"
                   type="range"
@@ -498,7 +527,6 @@ export function FlyerOptimizer() {
                   value={crop.height}
                   onChange={(event) => handleCropChange("height", Number(event.target.value))}
                 />
-                <span>{crop.height}%</span>
               </label>
             </fieldset>
 
@@ -506,6 +534,7 @@ export function FlyerOptimizer() {
               <legend>Tone</legend>
               <label htmlFor="flyer-brightness">
                 Brightness
+                <span>{brightness}</span>
                 <input
                   id="flyer-brightness"
                   type="range"
@@ -515,10 +544,10 @@ export function FlyerOptimizer() {
                   value={brightness}
                   onChange={(event) => setBrightness(Number(event.target.value))}
                 />
-                <span>{brightness}</span>
               </label>
               <label htmlFor="flyer-contrast">
                 Contrast
+                <span>{contrast.toFixed(2)}</span>
                 <input
                   id="flyer-contrast"
                   type="range"
@@ -528,40 +557,10 @@ export function FlyerOptimizer() {
                   value={contrast}
                   onChange={(event) => setContrast(Number(event.target.value))}
                 />
-                <span>{contrast.toFixed(2)}</span>
               </label>
             </fieldset>
           </form>
-
-          <section aria-labelledby="flyer-score-heading" aria-live="polite">
-            <h2 id="flyer-score-heading">Photo scores</h2>
-            {scoreError ? <p role="alert">{scoreError}</p> : null}
-            {modelState === "ready" && !scores && !scoreError ? (
-              <p role="status">Scoring the current crop.</p>
-            ) : null}
-            {scores ? (
-              <div data-photo-scores="ready">
-                <p>
-                  Pawpularity:{" "}
-                  <strong data-pawpularity={scores.pawpularity.toFixed(2)}>
-                    {scores.pawpularity.toFixed(2)}
-                  </strong>
-                </p>
-                <p>
-                  Browser inference time for this score: {scores.latencyMs.toFixed(1)} ms.
-                  This is a local measurement, not a published model metric.
-                </p>
-                <ul className="flag-list">
-                  {FLAG_NAMES.map((name) => (
-                    <li key={name}>
-                      {name}: {(scores.flags[name] * 100).toFixed(1)}%
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-          </section>
-        </>
+        </div>
       ) : null}
 
       <form

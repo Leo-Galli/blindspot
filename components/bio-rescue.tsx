@@ -201,17 +201,17 @@ export function BioRescue({ demoId, fields, profileTitle }: BioRescueProps) {
 
   return (
     <div className="bio-rescue">
-      <p>
+      <p className="tool-note">
         Rewrite the description in your own words. The score updates on this
         device. The text is not sent to a server. There is no language model.
-      </p>
-      <p>{BIO_NOTE}</p>
-      <p>
-        Demonstration fields below are synthetic. They are not a PetFinder.my
-        listing. The adoption fee is a demonstration value for this profile.
+        {" "}
+        {BIO_NOTE} Demonstration fields below are synthetic. They are not a
+        PetFinder.my listing. The adoption fee is a demonstration value for this
+        profile.
       </p>
 
-      <section aria-labelledby="facts-heading">
+      <div className="workbench bio-workbench">
+      <section className="bio-panel" aria-labelledby="facts-heading">
         <h2 id="facts-heading">Demonstration record</h2>
         <dl className="fact-list">
           <div>
@@ -245,6 +245,7 @@ export function BioRescue({ demoId, fields, profileTitle }: BioRescueProps) {
         </dl>
       </section>
 
+      <div className="bio-panel">
       {loadState === "loading" ? (
         <p role="status">Loading the Bio Rescue model. The score will appear when it is ready.</p>
       ) : null}
@@ -351,6 +352,8 @@ export function BioRescue({ demoId, fields, profileTitle }: BioRescueProps) {
           </p>
         </div>
       ) : null}
+      </div>
+      </div>
     </div>
   )
 }
