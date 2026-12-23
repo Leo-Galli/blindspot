@@ -2,6 +2,7 @@ import { mkdirSync } from "node:fs"
 import path from "node:path"
 import AxeBuilder from "@axe-core/playwright"
 import { expect, test, type Page } from "@playwright/test"
+import { withBasePath } from "../../lib/base-path"
 
 const viewports = [
   { name: "desktop", width: 1440, height: 900 },
@@ -69,7 +70,7 @@ for (const viewport of viewports) {
       const errors = collectConsoleErrors(page)
       await applyTheme(page, theme)
       await page.setViewportSize({ width: viewport.width, height: viewport.height })
-      const response = await page.goto("/arena/", { waitUntil: "networkidle" })
+      const response = await page.goto(withBasePath("/arena/"), { waitUntil: "networkidle" })
       expect(response?.ok()).toBeTruthy()
       await expect(page.getByRole("heading", { level: 1 })).toHaveText("Listing Rescue Arena")
       await expect(page.getByText("observational estimate", { exact: false })).toBeVisible()
@@ -98,7 +99,7 @@ for (const viewport of viewports) {
       const errors = collectConsoleErrors(page)
       await applyTheme(page, theme)
       await page.setViewportSize({ width: viewport.width, height: viewport.height })
-      const response = await page.goto("/arena/mission/demo-06/", { waitUntil: "domcontentloaded" })
+      const response = await page.goto(withBasePath("/arena/mission/demo-06/"), { waitUntil: "domcontentloaded" })
       expect(response?.ok()).toBeTruthy()
       await expect(page.getByRole("heading", { level: 1 })).toHaveText("Photo Rescue")
       await expect(page.getByText("observational estimate", { exact: false })).toBeVisible()
@@ -119,7 +120,7 @@ for (const viewport of viewports) {
 
 test("browser ONNX smoke returns Pawpularity and 12 flags", async ({ page }) => {
   test.setTimeout(120000)
-  await page.goto("/arena/mission/demo-06/")
+  await page.goto(withBasePath("/arena/mission/demo-06/"))
   const scores = page.locator("[data-photo-scores='ready']")
   await expect(scores).toBeVisible({ timeout: 90000 })
   const paw = await page.locator("[data-pawpularity]").getAttribute("data-pawpularity")
@@ -129,7 +130,7 @@ test("browser ONNX smoke returns Pawpularity and 12 flags", async ({ page }) => 
 
 test("saving an unmodified photo is blocked", async ({ page }) => {
   test.setTimeout(120000)
-  await page.goto("/arena/mission/demo-06/")
+  await page.goto(withBasePath("/arena/mission/demo-06/"))
   await expect(page.locator("[data-photo-scores='ready']")).toBeVisible({ timeout: 90000 })
   await page.getByRole("button", { name: "Save rescued photo" }).click()
   await expect(page.getByText("This photo is unchanged.", { exact: false })).toBeVisible()
@@ -138,7 +139,7 @@ test("saving an unmodified photo is blocked", async ({ page }) => {
 
 test("a cropped photo can be saved on the device", async ({ page }) => {
   test.setTimeout(120000)
-  await page.goto("/arena/mission/demo-06/")
+  await page.goto(withBasePath("/arena/mission/demo-06/"))
   await expect(page.locator("[data-photo-scores='ready']")).toBeVisible({ timeout: 90000 })
   await page.locator("#crop-width").fill("70")
   await page.getByRole("button", { name: "Save rescued photo" }).click()

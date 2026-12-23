@@ -2,6 +2,7 @@ import { mkdirSync } from "node:fs"
 import path from "node:path"
 import AxeBuilder from "@axe-core/playwright"
 import { expect, test, type Page } from "@playwright/test"
+import { withBasePath } from "../../lib/base-path"
 
 const routes = ["/", "/arena/", "/flyer/", "/credits/", "/privacy/"] as const
 const viewports = [
@@ -45,7 +46,7 @@ for (const route of routes) {
           width: viewport.width,
           height: viewport.height,
         })
-        const response = await page.goto(route, { waitUntil: "networkidle" })
+        const response = await page.goto(withBasePath(route), { waitUntil: "networkidle" })
         expect(response?.ok()).toBeTruthy()
         await expect(page.locator("html")).toHaveAttribute("lang", "en")
         await expect(page.locator("html")).toHaveAttribute("data-theme", theme)
@@ -84,7 +85,7 @@ for (const route of routes) {
 }
 
 test("theme choice persists across reload", async ({ page }) => {
-  await page.goto("/")
+  await page.goto(withBasePath("/"))
   const toggle = page.locator("#theme-toggle")
   await expect(toggle).toBeVisible()
   const start = await page.locator("html").getAttribute("data-theme")
@@ -96,7 +97,7 @@ test("theme choice persists across reload", async ({ page }) => {
 })
 
 test("credits page cites the verified Oxford-IIIT license", async ({ page }) => {
-  await page.goto("/credits/")
+  await page.goto(withBasePath("/credits/"))
   await expect(page.getByRole("link", { name: "CC BY-SA 4.0" })).toBeVisible()
   await expect(page.getByText("Oxford-IIIT Pet Dataset")).toBeVisible()
   await expect(
@@ -107,7 +108,7 @@ test("credits page cites the verified Oxford-IIIT license", async ({ page }) => 
 
 test("shell pages do not mention competition photo files", async ({ page }) => {
   for (const route of routes) {
-    await page.goto(route)
+    await page.goto(withBasePath(route))
     await expect(page.locator("body")).not.toContainText("PetID")
     await expect(page.locator("body")).not.toContainText("train_images")
   }

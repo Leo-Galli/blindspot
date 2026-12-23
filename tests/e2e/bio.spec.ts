@@ -2,6 +2,7 @@ import { mkdirSync } from "node:fs"
 import path from "node:path"
 import AxeBuilder from "@axe-core/playwright"
 import { expect, test, type Page } from "@playwright/test"
+import { withBasePath } from "../../lib/base-path"
 
 const viewports = [
   { name: "desktop", width: 1440, height: 900 },
@@ -75,7 +76,7 @@ for (const viewport of viewports) {
       await applyTheme(page, theme)
       await seedSavedPhoto(page)
       await page.setViewportSize({ width: viewport.width, height: viewport.height })
-      const response = await page.goto("/arena/mission/demo-06/bio/", { waitUntil: "networkidle" })
+      const response = await page.goto(withBasePath("/arena/mission/demo-06/bio/"), { waitUntil: "networkidle" })
       expect(response?.ok()).toBeTruthy()
       await expect(page.getByRole("heading", { level: 1 })).toHaveText("Bio Rescue")
       await expect(page.getByLabel("Rewritten description for Synthetic cat demo-06")).toBeVisible()
@@ -94,7 +95,7 @@ for (const viewport of viewports) {
 
 test("an invented fact is blocked with the sentence and the field", async ({ page }) => {
   await seedSavedPhoto(page)
-  await page.goto("/arena/mission/demo-06/bio/")
+  await page.goto(withBasePath("/arena/mission/demo-06/bio/"))
   const box = page.getByLabel("Rewritten description for Synthetic cat demo-06")
   await box.fill("This cat is fully vaccinated and ready for a quiet indoor home with patient adopters.")
   await expect(
@@ -109,7 +110,7 @@ test("an invented fact is blocked with the sentence and the field", async ({ pag
 
 test("a too-fast session does not unlock the mission", async ({ page }) => {
   await seedSavedPhoto(page)
-  await page.goto("/arena/mission/demo-06/bio/")
+  await page.goto(withBasePath("/arena/mission/demo-06/bio/"))
   await page.getByLabel("Rewritten description for Synthetic cat demo-06").fill(coherentBio)
   await page.getByRole("button", { name: "Check rewritten bio" }).click()
   await expect(page.getByText("timing of edits and typing", { exact: false })).toBeVisible()
@@ -120,7 +121,7 @@ test("a pasted bio does not unlock the mission", async ({ page, context }) => {
   test.setTimeout(60000)
   await context.grantPermissions(["clipboard-read", "clipboard-write"])
   await seedSavedPhoto(page)
-  await page.goto("/arena/mission/demo-06/bio/")
+  await page.goto(withBasePath("/arena/mission/demo-06/bio/"))
   const box = page.getByLabel("Rewritten description for Synthetic cat demo-06")
   await box.click()
   await page.evaluate(async (value) => {
@@ -136,7 +137,7 @@ test("a pasted bio does not unlock the mission", async ({ page, context }) => {
 
 test("Photo Rescue save opens the Bio Rescue route", async ({ page }) => {
   test.setTimeout(120000)
-  await page.goto("/arena/mission/demo-06/")
+  await page.goto(withBasePath("/arena/mission/demo-06/"))
   await expect(page.locator("[data-photo-scores='ready']")).toBeVisible({ timeout: 90000 })
   await page.locator("#crop-width").fill("70")
   await page.getByRole("button", { name: "Save rescued photo" }).click()
@@ -147,7 +148,7 @@ test("Photo Rescue save opens the Bio Rescue route", async ({ page }) => {
 })
 
 test("Bio Rescue stays closed until Photo Rescue is saved", async ({ page }) => {
-  await page.goto("/arena/mission/demo-06/bio/")
+  await page.goto(withBasePath("/arena/mission/demo-06/bio/"))
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Bio Rescue")
   await expect(page.getByText("Complete the photo step first", { exact: false })).toBeVisible()
   await expect(page.getByLabel("Rewritten description for Synthetic cat demo-06")).toHaveCount(0)

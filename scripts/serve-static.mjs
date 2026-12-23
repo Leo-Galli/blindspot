@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "out")
 const port = Number(process.env.PORT || 4173)
+const basePath = "/blindspot"
 
 const types = {
   ".css": "text/css; charset=utf-8",
@@ -17,11 +18,25 @@ const types = {
   ".mjs": "text/javascript; charset=utf-8",
   ".onnx": "application/octet-stream",
   ".png": "image/png",
-  ".wasm": "application/wasm",
   ".svg": "image/svg+xml",
+  ".wasm": "application/wasm",
   ".ttf": "font/ttf",
   ".txt": "text/plain; charset=utf-8",
   ".woff2": "font/woff2",
+}
+
+function stripBasePath(urlPath) {
+  const decoded = decodeURIComponent((urlPath || "/").split("?")[0])
+  if (decoded === basePath) {
+    return { redirect: `${basePath}/` }
+  }
+  if (decoded.startsWith(`${basePath}/`)) {
+    return { pathname: decoded.slice(basePath.length) || "/" }
+  }
+  if (decoded === "/") {
+    return { redirect: `${basePath}/` }
+  }
+  return { pathname: decoded, missingBase: true }
 }
 
 function safeJoin(urlPath) {
@@ -39,7 +54,16 @@ function existingFile(candidate) {
 }
 
 function resolveFile(urlPath) {
-  const pathname = decodeURIComponent((urlPath || "/").split("?")[0])
+  const stripped = stripBasePath(urlPath)
+  if (stripped.redirect) {
+    return { redirect: stripped.redirect }
+  }
+
+  const pathname = stripped.pathname
+  if (stripped.missingBase) {
+    return { file: path.join(root, "404.html"), status: 404 }
+  }
+
   const base = safeJoin(pathname)
   if (!base) {
     return { file: path.join(root, "404.html"), status: 404 }
@@ -48,7 +72,7 @@ function resolveFile(urlPath) {
   if (pathname !== "/" && !pathname.endsWith("/") && !path.extname(pathname)) {
     const directoryIndex = existingFile(path.join(base, "index.html"))
     if (directoryIndex) {
-      return { redirect: `${pathname}/` }
+      return { redirect: `${basePath}${pathname}/` }
     }
   }
 
@@ -79,5 +103,5 @@ const server = createServer((request, response) => {
 })
 
 server.listen(port, "127.0.0.1", () => {
-  process.stdout.write(`Serving ${root} at http://127.0.0.1:${port}/\n`)
+  process.stdout.write(`Serving ${root} at http://127.0.0.1:${port}${basePath}/\n`)
 })

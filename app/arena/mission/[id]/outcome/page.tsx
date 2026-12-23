@@ -11,6 +11,7 @@ import {
   profileTitle,
   rankedProfiles,
 } from "@/lib/demo-catalog"
+import { withBasePath } from "@/lib/base-path"
 
 export function generateStaticParams() {
   return rankedProfiles().map((profile) => ({ id: profile.demo_id }))
@@ -46,7 +47,7 @@ export default async function OutcomePage({
       <MissionOutcome
         demoId={profile.demo_id}
         profileTitle={profileTitle(profile)}
-        photoSrc={`/photos/${photo.file}`}
+        photoSrc={withBasePath(`/photos/${photo.file}`)}
         fields={demoFactFields(profile)}
       />
     </main>

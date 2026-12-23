@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { DemoNotices } from "@/components/demo-notices"
+import { withBasePath } from "@/lib/base-path"
 import {
   OBSERVATIONAL_NOTE,
   SYNTHETIC_NOTE,
@@ -45,7 +46,7 @@ export default function ArenaPage() {
                     // Static export serves these files directly. The default Next.js image loader is unavailable.
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
-                      src={`/photos/${photo.file}`}
+                      src={withBasePath(`/photos/${photo.file}`)}
                       alt={photo.alt}
                       width={photo.width}
                       height={photo.height}

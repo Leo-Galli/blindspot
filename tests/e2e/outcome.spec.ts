@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync } from "node:fs"
 import path from "node:path"
 import AxeBuilder from "@axe-core/playwright"
 import { expect, test, type Page } from "@playwright/test"
+import { withBasePath } from "../../lib/base-path"
 
 const viewports = [
   { name: "desktop", width: 1440, height: 900 },
@@ -80,25 +81,28 @@ async function expectNoAxeViolations(page: Page) {
 }
 
 async function attachAfterPhoto(page: Page, demoId = "demo-06") {
-  await page.evaluate(async (id) => {
-    const response = await fetch(`/photos/${id}.jpg`)
-    const blob = await response.blob()
-    const bitmap = await createImageBitmap(blob)
-    const canvas = document.createElement("canvas")
-    canvas.width = bitmap.width
-    canvas.height = bitmap.height
-    const context = canvas.getContext("2d")
-    if (!context) {
-      throw new Error("Canvas is not available.")
-    }
-    context.drawImage(bitmap, 0, 0)
-    const jpeg = canvas.toDataURL("image/jpeg", 0.82)
-    const key = `blindspot-photo-${id}`
-    const current = JSON.parse(sessionStorage.getItem(key) || "{}")
-    current.beforeJpeg = jpeg
-    current.afterJpeg = jpeg
-    sessionStorage.setItem(key, JSON.stringify(current))
-  }, demoId)
+  await page.evaluate(
+    async ({ id, src }) => {
+      const response = await fetch(src)
+      const blob = await response.blob()
+      const bitmap = await createImageBitmap(blob)
+      const canvas = document.createElement("canvas")
+      canvas.width = bitmap.width
+      canvas.height = bitmap.height
+      const context = canvas.getContext("2d")
+      if (!context) {
+        throw new Error("Canvas is not available.")
+      }
+      context.drawImage(bitmap, 0, 0)
+      const jpeg = canvas.toDataURL("image/jpeg", 0.82)
+      const key = `blindspot-photo-${id}`
+      const current = JSON.parse(sessionStorage.getItem(key) || "{}")
+      current.beforeJpeg = jpeg
+      current.afterJpeg = jpeg
+      sessionStorage.setItem(key, JSON.stringify(current))
+    },
+    { id: demoId, src: withBasePath(`/photos/${demoId}.jpg`) },
+  )
 }
 
 test.beforeAll(() => {
@@ -112,7 +116,7 @@ for (const viewport of viewports) {
       await applyTheme(page, theme)
       await seedCompletedMission(page)
       await page.setViewportSize({ width: viewport.width, height: viewport.height })
-      const response = await page.goto("/arena/mission/demo-06/outcome/", { waitUntil: "networkidle" })
+      const response = await page.goto(withBasePath("/arena/mission/demo-06/outcome/"), { waitUntil: "networkidle" })
       expect(response?.ok()).toBeTruthy()
       await attachAfterPhoto(page)
       await page.reload({ waitUntil: "networkidle" })
@@ -132,7 +136,7 @@ for (const viewport of viewports) {
 }
 
 test("the outcome route stays closed until the mission is valid", async ({ page }) => {
-  await page.goto("/arena/mission/demo-06/outcome/")
+  await page.goto(withBasePath("/arena/mission/demo-06/outcome/"))
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Mission outcome")
   await expect(page.getByText("opens after Photo Rescue", { exact: false })).toBeVisible()
   await expect(page.getByRole("button", { name: "Download PNG card" })).toHaveCount(0)
@@ -140,7 +144,7 @@ test("the outcome route stays closed until the mission is valid", async ({ page 
 
 test("the PNG card is generated in the browser and the checkout stays simulated", async ({ page }) => {
   await seedCompletedMission(page)
-  await page.goto("/arena/mission/demo-06/outcome/")
+  await page.goto(withBasePath("/arena/mission/demo-06/outcome/"))
   await attachAfterPhoto(page)
   await page.reload()
   await expect(page.locator("[data-share-card='ready']")).toBeVisible()
@@ -165,7 +169,7 @@ test("the PNG card is generated in the browser and the checkout stays simulated"
 
 test("a valid Photo Rescue and Bio Rescue open the outcome route", async ({ page }) => {
   test.setTimeout(120000)
-  await page.goto("/arena/mission/demo-06/")
+  await page.goto(withBasePath("/arena/mission/demo-06/"))
   await expect(page.locator("[data-photo-scores='ready']")).toBeVisible({ timeout: 90000 })
   await page.locator("#crop-width").fill("70")
   await page.getByRole("button", { name: "Save rescued photo" }).click()
@@ -184,7 +188,7 @@ test("a valid Photo Rescue and Bio Rescue open the outcome route", async ({ page
 
 test("a profile with no documented open need invents no treatment", async ({ page }) => {
   await seedCompletedMission(page, "demo-21")
-  await page.goto("/arena/mission/demo-21/outcome/")
+  await page.goto(withBasePath("/arena/mission/demo-21/outcome/"))
   await attachAfterPhoto(page, "demo-21")
   await page.reload()
   await expect(page.getByText("no documented open need", { exact: false })).toBeVisible()

@@ -11,6 +11,7 @@ import {
   profileTitle,
   rankedProfiles,
 } from "@/lib/demo-catalog"
+import { withBasePath } from "@/lib/base-path"
 
 export function generateStaticParams() {
   return rankedProfiles().map((profile) => ({ id: profile.demo_id }))
@@ -49,7 +50,7 @@ export default async function MissionPage({
       </p>
       <PhotoRescue
         demoId={profile.demo_id}
-        photoSrc={`/photos/${photo.file}`}
+        photoSrc={withBasePath(`/photos/${photo.file}`)}
         photoAlt={photo.alt}
         profileTitle={profileTitle(profile)}
       />

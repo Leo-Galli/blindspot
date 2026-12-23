@@ -43,7 +43,7 @@ export type AbuseDecision = {
   probability: number
 }
 
-export const ANTI_BOT_MODEL_URL = "/models/anti_bot.json"
+export const ANTI_BOT_MODEL_URL = "/blindspot/models/anti_bot.json"
 
 export const SIGNAL_MESSAGES: Record<AbuseSignal, string> = {
   timing: "The timing of edits and typing is not consistent with a human rewrite.",

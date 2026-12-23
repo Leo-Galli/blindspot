@@ -9,6 +9,12 @@ test("static export and license files are in place", () => {
   const home = readFileSync("app/page.tsx", "utf8")
 
   assert.match(nextConfig, /output:\s*"export"/)
+  assert.match(nextConfig, /basePath:\s*BASE_PATH/)
+  assert.match(readFileSync("lib/base-path.ts", "utf8"), /\/blindspot/)
+  assert.match(readFileSync("lib/vision-model.ts", "utf8"), /\/blindspot\/models\/pawpularity\.onnx/)
+  assert.match(readFileSync("lib/vision-model.ts", "utf8"), /\/blindspot\/ort\//)
+  assert.match(readFileSync("lib/bio-rescue.ts", "utf8"), /\/blindspot\/models\/bio_rescue\.json/)
+  assert.match(readFileSync("lib/anti-bot.ts", "utf8"), /\/blindspot\/models\/anti_bot\.json/)
   assert.match(license, /MIT License/)
   assert.match(docsLicense, /CC BY 4.0/)
   assert.match(home, /Blindspot/)

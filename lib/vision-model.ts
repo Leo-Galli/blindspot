@@ -1,7 +1,7 @@
 import sidecar from "@/public/models/pawpularity.json"
 
 export const MODEL_SHA256 = "d9dd3e86edfbb1c64ced127e707d4b5b0c02808b31b29489229afec3a4799771"
-export const MODEL_URL = "/models/pawpularity.onnx"
+export const MODEL_URL = "/blindspot/models/pawpularity.onnx"
 export const FLAG_NAMES = sidecar.outputs.flags
 
 export type VisionScores = {
@@ -107,7 +107,7 @@ export async function loadVisionSession() {
   if (!sessionPromise) {
     sessionPromise = (async () => {
       const ort = await import("onnxruntime-web/wasm")
-      ort.env.wasm.wasmPaths = "/ort/"
+      ort.env.wasm.wasmPaths = "/blindspot/ort/"
       ort.env.wasm.numThreads = 1
       const bytes = await loadModelBytes()
       return ort.InferenceSession.create(bytes, {

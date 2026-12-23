@@ -1,4 +1,5 @@
 import catalog from "@/public/photos/catalog.json"
+import { withBasePath } from "@/lib/base-path"
 
 export default function CreditsPage() {
   return (
@@ -63,10 +64,10 @@ export default function CreditsPage() {
         </p>
         <ul>
           <li>
-            <a href="/fonts/SourceSans3-OFL.txt">Source Sans 3 license</a>
+            <a href={withBasePath("/fonts/SourceSans3-OFL.txt")}>Source Sans 3 license</a>
           </li>
           <li>
-            <a href="/fonts/SourceSerif4-OFL.txt">Source Serif 4 license</a>
+            <a href={withBasePath("/fonts/SourceSerif4-OFL.txt")}>Source Serif 4 license</a>
           </li>
         </ul>
       </section>

@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync } from "node:fs"
 import path from "node:path"
 import AxeBuilder from "@axe-core/playwright"
 import { expect, test, type Page } from "@playwright/test"
+import { withBasePath } from "../../lib/base-path"
 
 const viewports = [
   { name: "desktop", width: 1440, height: 900 },
@@ -94,7 +95,7 @@ for (const viewport of viewports) {
       const errors = collectConsoleErrors(page)
       await applyTheme(page, theme)
       await page.setViewportSize({ width: viewport.width, height: viewport.height })
-      const response = await page.goto("/flyer/", { waitUntil: "domcontentloaded" })
+      const response = await page.goto(withBasePath("/flyer/"), { waitUntil: "domcontentloaded" })
       expect(response?.ok()).toBeTruthy()
       await expect(page.getByRole("heading", { level: 1 })).toHaveText("Flyer Optimizer")
       await expect(page.getByText("stay on this device", { exact: false }).first()).toBeVisible()
@@ -113,7 +114,7 @@ for (const viewport of viewports) {
       const errors = collectConsoleErrors(page)
       await applyTheme(page, theme)
       await page.setViewportSize({ width: viewport.width, height: viewport.height })
-      const response = await page.goto("/flyer/", { waitUntil: "domcontentloaded" })
+      const response = await page.goto(withBasePath("/flyer/"), { waitUntil: "domcontentloaded" })
       expect(response?.ok()).toBeTruthy()
       await fillFlyer(page)
       await expect(page.getByText("Pawpularity:", { exact: false })).toBeVisible()
@@ -134,7 +135,7 @@ for (const viewport of viewports) {
 
 test("browser ONNX smoke returns Pawpularity and 12 flags on the flyer", async ({ page }) => {
   test.setTimeout(120000)
-  await page.goto("/flyer/")
+  await page.goto(withBasePath("/flyer/"))
   await waitForFlyerReady(page)
   await page.getByLabel("Photograph of the lost dog or cat").setInputFiles(samplePhoto)
   const scores = page.locator("[data-photo-scores='ready']")
@@ -145,7 +146,7 @@ test("browser ONNX smoke returns Pawpularity and 12 flags on the flyer", async (
 })
 
 test("a non-image file is rejected with a reason", async ({ page }) => {
-  await page.goto("/flyer/")
+  await page.goto(withBasePath("/flyer/"))
   await page.getByLabel("Photograph of the lost dog or cat").setInputFiles({
     name: "notes.txt",
     mimeType: "text/plain",
@@ -159,7 +160,7 @@ test("download stays closed until the simulated checkout, then PNG and PDF downl
   page,
 }) => {
   test.setTimeout(120000)
-  await page.goto("/flyer/")
+  await page.goto(withBasePath("/flyer/"))
   await fillFlyer(page)
   await page.getByRole("button", { name: "Download PNG flyer" }).click()
   await expect(page.locator("p[role='alert']")).toContainText("simulated checkout")
